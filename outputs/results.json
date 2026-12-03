@@ -1,0 +1,344 @@
+{
+  "auth": {
+    "apply_amendment_error": "PermissionDenied",
+    "apply_amendment_line": 332,
+    "sign_context": "GOVERNANCE_AUTHORIZATION_SIGNATURE_CONTEXT_V2",
+    "sign_fn_line": 210
+  },
+  "authority": {
+    "cobalt_ratified_line": 248,
+    "foundation_line": 247,
+    "handoff_verify_line": 576,
+    "transition_line": 340,
+    "verify_governance_line": 2967
+  },
+  "checks": {
+    "failed": 0,
+    "failed_ids": [],
+    "passed": 63,
+    "skipped": 0,
+    "total": 63
+  },
+  "doc": {
+    "c4_line": 291,
+    "dga_no_live_effect_line": 29,
+    "foundation_proposer_line": 285,
+    "successor_testnet_line": 272,
+    "validators_six_line": 57
+  },
+  "emergency": {
+    "freeze_cap": 604800,
+    "freeze_cap_line": 133,
+    "freeze_days_at_1s": 7.0,
+    "freeze_enforcement_lines": [
+      1421,
+      1431
+    ],
+    "halt_hits": 0,
+    "halt_patterns": [
+      "chain_halt",
+      "halt_chain",
+      "emergency_stop",
+      "emergency-stop"
+    ],
+    "pause_kinds": [
+      "orchard_pool_pause",
+      "atomic_swap_pause"
+    ]
+  },
+  "fix489": {
+    "earliest_wins_commit_message": 11,
+    "earliest_wins_doc_comments": [
+      "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_ENFORCEMENT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_RECIPIENT_FORMAT_V2_ACTIVATION_HEIGHT"
+    ],
+    "earliest_wins_doc_count": 7,
+    "earliest_wins_mismatch": true,
+    "earliest_wins_test_table_count": 16,
+    "one_way_commit_four_in_accessor_doc": true,
+    "one_way_kinds_accessor_doc": [
+      "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT"
+    ],
+    "one_way_kinds_commit_message": [
+      "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT"
+    ],
+    "one_way_kinds_const_doc": [
+      "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT"
+    ],
+    "replay_call_lines": [
+      2933,
+      3452,
+      3702,
+      3786,
+      3950
+    ],
+    "replay_expectation_lines": [
+      3786,
+      3950
+    ],
+    "shortcut_hits": 0
+  },
+  "kinds": {
+    "earliest_wins_test_table": [
+      "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_ENFORCEMENT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_BRIDGE_EXIT_ROOT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_CONSENSUS_V2_TIMEOUT_QC_MERGE_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_EXTERNAL_LANE_EXPORT_ROOT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_RECIPIENT_FORMAT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_RECIPIENT_FORMAT_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REPLICATED_STATE_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_SHIELDED_ATOMIC_BATCH_ACTIVATION_HEIGHT"
+    ],
+    "handled": [
+      "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_ENFORCEMENT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_MAX_NAV_AGE_BLOCKS",
+      "GOVERNANCE_KIND_ATOMIC_SWAP_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ATOMIC_SWAP_PAUSE",
+      "GOVERNANCE_KIND_AUTHORITY_MODE",
+      "GOVERNANCE_KIND_BRIDGE_EXIT_ROOT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_BRIDGE_VERIFICATION_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_BRIDGE_WITNESS_EPOCH",
+      "GOVERNANCE_KIND_CONSENSUS_V2_TIMEOUT_QC_MERGE_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_CRYPTO_POLICY",
+      "GOVERNANCE_KIND_EXTERNAL_LANE_EXPORT_ROOT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ORCHARD_AWARE_BRIDGE_CLAIM_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ORCHARD_POOL_PAUSE",
+      "GOVERNANCE_KIND_PFUSDC_SOURCE_SERIES_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_RECIPIENT_FORMAT_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_RECIPIENT_FORMAT_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REJECTED_TX_FEE_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REJECTED_TX_FEE_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REPLICATED_STATE_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REQUIRE_MEMO_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REQUIRE_MEMO_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_SHIELDED_ATOMIC_BATCH_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_VALIDATOR_SET",
+      "GOVERNANCE_KIND_YOLO_TARGET_ACTIVATION_HEIGHT"
+    ],
+    "handled_count": 32,
+    "handled_fn_file": "crates/node/src/execution_actions.rs",
+    "handled_fn_span": [
+      2975,
+      3097
+    ],
+    "last_wins_test_table": [
+      "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_MAX_NAV_AGE_BLOCKS",
+      "GOVERNANCE_KIND_ATOMIC_SWAP_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_BRIDGE_VERIFICATION_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_BRIDGE_WITNESS_EPOCH",
+      "GOVERNANCE_KIND_CRYPTO_POLICY",
+      "GOVERNANCE_KIND_ORCHARD_AWARE_BRIDGE_CLAIM_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_PFUSDC_SOURCE_SERIES_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REJECTED_TX_FEE_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REJECTED_TX_FEE_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REQUIRE_MEMO_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_REQUIRE_MEMO_V2_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_VALIDATOR_SET",
+      "GOVERNANCE_KIND_YOLO_TARGET_ACTIVATION_HEIGHT"
+    ],
+    "not_handled": [
+      "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT",
+      "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_PREFIX_V1",
+      "GOVERNANCE_KIND_EXTERNAL_LANE_COMMITTEE_EPOCH_PREFIX_V1",
+      "GOVERNANCE_KIND_EXTERNAL_LANE_RELEASE_CAP_PREFIX_V1",
+      "GOVERNANCE_KIND_STORAGE_COMMITMENT_ACTIVATION",
+      "GOVERNANCE_KIND_STORAGE_COMMITMENT_CANCELLATION",
+      "GOVERNANCE_KIND_VAULT_BRIDGE_ROUTE_AUTHORITY_ACTIVATION_HEIGHT"
+    ],
+    "not_handled_prefixes": [
+      "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_PREFIX_V1",
+      "GOVERNANCE_KIND_EXTERNAL_LANE_COMMITTEE_EPOCH_PREFIX_V1",
+      "GOVERNANCE_KIND_EXTERNAL_LANE_RELEASE_CAP_PREFIX_V1"
+    ],
+    "pq_family_row": [
+      "PQ_REHEARSAL_V1"
+    ],
+    "table_rows": 33,
+    "table_semantics": {
+      "EarliestWins": 16,
+      "LastWins": 13,
+      "LastWinsBinary": 3,
+      "LastWinsPqFamily": 1,
+      "other": []
+    },
+    "total_consts": 39
+  },
+  "labels": {
+    "checks": "MEASURED: each check locates the exact code/doc line in the pinned source; a check passes only if the pattern is found as stated.",
+    "computed": "COMPUTED-FROM-PUBLISHED: arithmetic on the located formulas (quorum values, freeze days).",
+    "counts": "MEASURED: every count is counted from the code by this harness, not asserted from the research report."
+  },
+  "lifecycle": {
+    "activation_check_line": 2843,
+    "after_block_sites": 14,
+    "lifecycle_validation_line": 1991,
+    "paused_code_line": 2830,
+    "rejection_fn_line": 2546,
+    "value_validation_line": 1939,
+    "veto_check_line": 2834
+  },
+  "pin": {
+    "commit": "ee0d5592afcc2d0ccf202d84873526342c3700e0",
+    "commit_short": "ee0d559",
+    "fix_ancestor_established": "git merge-base --is-ancestor, exit 0, 4 Dec 2026; re-confirmed per run by pin/head + fix489 content checks",
+    "fix_commit": "39fcd37942feb67b1881e8b524eea66f8c8d3c9d",
+    "fix_is_ancestor": true,
+    "fix_subject": "fix(governance): replay GovernanceState for all amendment supersession and rollback checks (#489)",
+    "head_verified": true,
+    "repo": "postfiatorg/postfiatl1v2",
+    "repo_url": "https://github.com/postfiatorg/postfiatl1v2",
+    "subject": "Add the 3 December handoff (#493)"
+  },
+  "quorum": {
+    "all_of_quorum_line": 123,
+    "consensus_formula": {
+      "expression": "(2n/3)+1",
+      "file": "crates/ordering_fast/src/lib.rs",
+      "fn_span": [
+        345,
+        353
+      ]
+    },
+    "fault_tolerance_formula": {
+      "expression": "(n-1)/3",
+      "file": "crates/ordering_fast/src/lib.rs",
+      "fn_span": [
+        338,
+        343
+      ]
+    },
+    "governance_bft_active_line": 437,
+    "governance_bft_draft_quorum_line": 123,
+    "lane_threshold_span": [
+      207,
+      209
+    ],
+    "n10_q": 7,
+    "n6": {
+      "f": 1,
+      "q": 5
+    },
+    "n7_q": 5,
+    "pq_freeze_quorum_line": 135,
+    "pq_freeze_quorum_n6": 6,
+    "pq_freeze_quorum_n7": 6,
+    "solana_decision_quorum_span": [
+      201,
+      212
+    ]
+  },
+  "registry": {
+    "admission_policy_line": 33,
+    "amendment_certify_line": 1193,
+    "apply_clears_line": 1595,
+    "certify_line": 1458,
+    "one_pending_gate_line": 1341,
+    "one_pending_refusal_lines": [
+      1710,
+      1719
+    ],
+    "ops": {
+      "admit": 1040,
+      "reactivate": 1043,
+      "remove": 1041,
+      "rotate_key": 1044,
+      "suspend": 1042
+    },
+    "ratify_lines": [
+      1,
+      1067
+    ],
+    "receipt_code_lines": [
+      1716,
+      1725
+    ],
+    "registry_cancel_hits": 0,
+    "registry_update_horizon_blocks": 100000,
+    "registry_update_horizon_line": 2298,
+    "solana_interlock_lines": [
+      480,
+      547
+    ],
+    "validation_line": 2000,
+    "validation_rules": {
+      "activation_height_nonzero": true,
+      "roots_96_hex": true,
+      "roots_must_change": true,
+      "scopes_present": true
+    }
+  },
+  "rotation": {
+    "auto_rotation_searches": {
+      "auto-detect": 0,
+      "auto_rotat": 0,
+      "automatic key rotation": 0,
+      "automatic rotation": 0,
+      "compromise detection": 0,
+      "detect_compromise": 0
+    },
+    "emergency_doc_exists": true,
+    "example_exists": true
+  },
+  "search": {
+    "deposit_rate_limit_spam": [],
+    "deposit_rate_limit_spam_hits": 0
+  },
+  "veto": {
+    "by_category": {
+      "cli_flag": 12,
+      "error_format": 3,
+      "initializer": 12,
+      "lifecycle_check": 2,
+      "other": 0,
+      "record_field": 10,
+      "rejection_check": 1,
+      "struct_field": 9,
+      "supersession_rollback_check": 3,
+      "value_pass_through": 20
+    },
+    "other": [],
+    "total_occurrences": 72
+  },
+  "vote": {
+    "accept_false_hits": 0,
+    "accept_true_lines": {
+      "dabc_registry.rs": 1499,
+      "trust_graph_governance.rs": 1238
+    },
+    "tally_hits": 0
+  }
+}

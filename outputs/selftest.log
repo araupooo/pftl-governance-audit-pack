@@ -1,0 +1,46 @@
+=== governance audit harness self-tests ===
+  PASS quorum/fault n=1 -> q=1 f=0
+  PASS quorum/fault n=2 -> q=2 f=0
+  PASS quorum/fault n=3 -> q=3 f=0
+  PASS quorum/fault n=4 -> q=3 f=1
+  PASS quorum/fault n=5 -> q=4 f=1
+  PASS quorum/fault n=6 -> q=5 f=1
+  PASS quorum/fault n=7 -> q=5 f=2
+  PASS quorum/fault n=10 -> q=7 f=3
+  PASS pq freeze quorum n=6 is 6
+  PASS pq freeze quorum n=7 is 6 (floor, not ceiling)
+  PASS freeze days 604800/86400 is 7.0
+  PASS fn_span finds alpha at lines 1-4
+  PASS fn_span survives a brace inside a string literal
+  PASS fn_span raises for a missing function
+  PASS parse_kind_consts finds 3 consts
+  PASS parse_kind_consts attaches the doc comment
+  PASS parse_kind_consts records the line number
+  PASS parse_kind_consts gives an empty doc without comments
+  PASS parse_replay_table finds 3 rows
+  PASS parse_replay_table strips the postfiat_types:: prefix
+  PASS parse_replay_table keeps the semantics variants
+  PASS parse_replay_table counts the PQ rehearsal-family row
+  PASS veto classify struct_field —     pub veto_until_height: u64,
+  PASS veto classify struct_field —     veto_until_height: u64,
+  PASS veto classify initializer —         veto_until_height: 0,
+  PASS veto classify rejection_check —     if amendment.veto_until_height > 0 &
+  PASS veto classify cli_flag —         let veto_until_height = flag_val
+  PASS veto classify value_pass_through —                     veto_until_height,
+  PASS veto classify value_pass_through —         options.veto_until_height,
+  PASS veto classify value_pass_through —         || record.veto_until_height != a
+  PASS veto classify record_field —             veto_until_height: amendment
+  PASS veto classify record_field —         &format!("{prefix}.veto_until_he
+  PASS veto classify supersession_rollback_check —         if superseding.veto_until_height
+  PASS veto classify supersession_rollback_check —         if rollback.veto_until_height > 
+  PASS veto classify lifecycle_check —         self.activation_height == 0 && s
+  PASS veto classify error_format —         "activation_height={}\nveto_unti
+  PASS veto classify error_format —         lifecycle.activation_height, lif
+  PASS veto classify other —         veto.cast_veto()
+  PASS read_head_sha missing .git -> None
+  PASS read_head_sha detached HEAD
+  PASS read_head_sha branch ref (loose)
+  PASS read_head_sha branch ref (packed-refs)
+  PASS read_head_sha other SHA is returned as-is
+
+RESULT: all 43 self-tests PASSED

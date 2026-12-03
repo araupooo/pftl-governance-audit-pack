@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "failed": 0,
+    "failed_ids": [],
+    "passed": 63,
+    "skipped": 0,
+    "total": 63
+  },
+  "harness": "audit/run_audit.py (stdlib only; reads the checkout as text, never runs git)",
+  "kinds_handled": 32,
+  "kinds_total": 39,
+  "kinds_unhandled": [
+    "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT",
+    "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_PREFIX_V1",
+    "GOVERNANCE_KIND_EXTERNAL_LANE_COMMITTEE_EPOCH_PREFIX_V1",
+    "GOVERNANCE_KIND_EXTERNAL_LANE_RELEASE_CAP_PREFIX_V1",
+    "GOVERNANCE_KIND_STORAGE_COMMITMENT_ACTIVATION",
+    "GOVERNANCE_KIND_STORAGE_COMMITMENT_CANCELLATION",
+    "GOVERNANCE_KIND_VAULT_BRIDGE_ROUTE_AUTHORITY_ACTIVATION_HEIGHT"
+  ],
+  "pack": "PFTL consolidated governance-audit evidence pack",
+  "pin": {
+    "commit": "ee0d5592afcc2d0ccf202d84873526342c3700e0",
+    "commit_short": "ee0d559",
+    "fix_ancestor_established": "git merge-base --is-ancestor, exit 0, 4 Dec 2026; re-confirmed per run by pin/head + fix489 content checks",
+    "fix_commit": "39fcd37942feb67b1881e8b524eea66f8c8d3c9d",
+    "fix_is_ancestor": true,
+    "fix_subject": "fix(governance): replay GovernanceState for all amendment supersession and rollback checks (#489)",
+    "head_verified": true,
+    "repo": "postfiatorg/postfiatl1v2",
+    "repo_url": "https://github.com/postfiatorg/postfiatl1v2",
+    "subject": "Add the 3 December handoff (#493)"
+  },
+  "source_files_read": 24,
+  "veto_occurrences_total": 72
+}

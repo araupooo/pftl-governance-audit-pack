@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PFTL Consolidated Governance-Audit Evidence Pack</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.5em; }
+table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid #ccc; padding: 0.3em 0.6em; text-align: right; }
+td:first-child, th:first-child { text-align: left; }
+.warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.6em 1em; }
+code { background: #f2f2f2; padding: 0 0.3em; }
+</style>
+</head>
+<body>
+<h1>PFTL Consolidated Governance-Audit Evidence Pack</h1>
+<p>What are the governance rules of postfiatl1v2 — validator-set
+changes, quorum rules, upgrade/activation paths, key rotation,
+emergency procedures — and where are the gaps?
+<strong>Every rule below is located in the pinned source
+(postfiatl1v2 @ ee0d559) by a reproducible, deterministic,
+stdlib-only harness.</strong> All 63 harness checks PASSED
+(0 failed, 0 skipped); all 43 audit self-tests PASSED; all 8
+mutation tests DETECTED.</p>
+
+<div class="warn"><strong>Headline finding: before the BFT-quorum
+activation height, a verifying node accepts any declared quorum —
+one validator could sign an amendment declaring quorum 1.</strong>
+The protection before H is social (draft unanimously), not
+cryptographic. The top remediation (R1) is to set the height and
+upgrade every node past it before any live amendment.</div>
+
+<h2>Findings</h2>
+<ul>
+<li>Consensus quorum q(n) = floor(2n/3)+1, fault tolerance f(n) =
+floor((n-1)/3). For n=6, q=5 and f=1; q(7)=5 and q(10)=7. The
+governance BFT quorum after activation is the same floor(2n/3)+1
+for every signed governance action. The PQ exit freeze quorum is
+floor(5n/6)+1 capped at n — 6 at n=6, i.e. unanimous, and 6 at n=7
+(the ceiling formula would give 7).</li>
+<li>39 GOVERNANCE_KIND_* constants are defined; 32 kinds are
+handled by governance_amendment_current_value; 7 kinds have no arm
+in that function (3 lane/egress prefixes + 4 record-type kinds).
+The replay-test classification table has 33 rows: 16 EarliestWins,
+13 LastWins, 3 LastWinsBinary, 1 LastWinsPqFamily.</li>
+<li>Earliest-wins is enumerated three ways and they disagree: 7
+(doc comments), 16 (replay-test table), 11 (#489 commit message).
+One-way is labelled in two places that also disagree: 4 (const doc
+comments), 8 (accessor docs), 4 (commit message, a different four).
+Both disagreements are recorded, not resolved by fiat.</li>
+<li>There is no on-chain vote of preference: no vote tally mechanism
+exists in the governance code (0 tally hits); certificates record
+only accept: true votes and no accept: false exists. A validator
+can only withhold a signature, not register a recorded "no".</li>
+<li>The veto has no veto actor: all 72 veto_until_height occurrences
+in non-test code are a struct field (9), an initializer (12), a
+record/serialization field (10), a lifecycle check (2), an
+error-format use (3), a supersession/rollback check (3), a CLI
+drafting flag (12), a value pass-through (20), or the single
+rejection check (1) — 0 unclassified, no code path lets any party
+cast a veto.</li>
+<li>No chain-wide halt exists in code (0 hits for chain_halt,
+halt_chain, emergency_stop, emergency-stop). The emergency toolkit
+is 2 subsystem pauses, the PQ exit freeze (hard-capped at 604,800
+blocks = 7.0 days at 1 s blocks), lane-cap zero, and registry
+suspend. Permanent quorum loss ends in a successor testnet by
+design.</li>
+<li>Key rotation is manual: stage a new key, bind old and new key
+evidence, then a signed registry update. There is no automatic
+compromise detection, no automatic rotation trigger, and no
+standalone revocation list (0 hits for all six auto-rotation
+patterns).</li>
+<li>The #489 fix is in the pin and verified: supersession/rollback
+verification replays GovernanceState at 5 call sites — a
+previous-value lookup during application, an activation-record
+construction, an activation-record verification, and two
+replay-based supersession/rollback expectation sites — and the
+duplicated shortcut list is absent (0 hits).</li>
+<li>No minimum-deposit, spam-resistance, or rate-limit on governance
+proposals was found in the governance code (0 hits).</li>
+<li>4 UNTESTABLE claims (C43, C44, C45, C46): the live devnet
+BFT-quorum height, the live validator identities, whether any
+registry update or rotation ever executed live, and the emergency
+rehearsal reports (archived outside the repo) are not verifiable
+from the pinned source.</li>
+</ul>
+
+<h2>Contents</h2>
+<ul>
+<li><code>research/research-report.md</code> — the research-first
+report: validator-set, quorum, upgrade, rotation, and emergency
+findings, the four published baselines (XRPL, Cosmos x/gov,
+CometBFT, Ethereum EIP-1), the gaps, the failure modes, and the
+unverified items.</li>
+<li><code>audit/</code> — <code>parameters.py</code> (expected values
+and the 24-file source inventory), <code>run_audit.py</code> (the
+63-check harness), <code>selftest.py</code> (43 self-tests).</li>
+<li><code>outputs/</code> — <code>results.json</code>,
+<code>inventory.txt</code>, <code>provenance.json</code>,
+<code>selftest.log</code>, <code>audit.log</code> (all
+deterministic), <code>run_all_console.txt</code>,
+<code>clean_reproduce.log</code>.</li>
+<li><code>reports/</code> — <code>inventory.md</code>,
+<code>gap-analysis.md</code> (22 gaps),
+<code>failure-modes.md</code> (7 failure modes),
+<code>remediation-guide.md</code> (10 severity-ranked remediations),
+<code>claim-index.md</code> (47 claims with machine-checked output
+pointers).</li>
+<li><code>scripts/</code> — <code>run_all.sh</code>,
+<code>sync_narrative.py</code>, <code>check_narrative.py</code>,
+<code>check_claims.py</code>, <code>make_manifests.sh</code>,
+<code>verify_digests.sh</code>, <code>mutation_tests.py</code>,
+<code>clean_reproduce.sh</code>.</li>
+</ul>
+
+<h2>Reproduce</h2>
+<pre>bash scripts/run_all.sh          # full pipeline (needs a checkout at the pin)
+bash scripts/clean_reproduce.sh  # fresh-copy proof
+python3 scripts/mutation_tests.py
+sh scripts/verify_digests.sh</pre>
+<p>The harness reads the pinned checkout from
+<code>GOV_SOURCE_DIR</code>, else <code>.source/postfiatl1v2</code>,
+else <code>/tmp/pftl1v2</code>. Obtain the checkout first (the
+operator or CI performs the clone; <code>run_all.sh</code> never
+clones by itself).</p>
+</body>
+</html>

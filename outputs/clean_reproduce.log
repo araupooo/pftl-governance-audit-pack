@@ -1,0 +1,62 @@
+=== clean_reproduce.sh: fresh-temp-copy reproducibility proof ===
+pack: . (relative path; absolute paths are never printed)
+temp copy: <mktemp dir>/pack
+
+--- 1. copy pack to temp dir (COMMITTED snapshot) ---
+With a .git present the copy comes from git archive HEAD,
+never from the working tree (see the header note): the
+workflow runs the pipeline in place first, so the working
+tree may already hold fresh outputs. Without .git the
+working tree IS the snapshot, so cp -r is correct.
+copied (no .git; working tree is the snapshot)
+
+--- 1b. verify the COMMITTED manifests before any regeneration ---
+The copied manifests must match the copied files as committed;
+a mismatch here means the committed state itself is inconsistent,
+and no regeneration may paper over it.
+committed manifests verify (before regeneration)
+--- 1c. check the COMMITTED narrative and claim pointers ---
+Reports must match the COMMITTED outputs (the snapshot), and
+every claim-index output pointer must resolve. Checked here,
+before regeneration; the pipeline's own run_all.sh checks
+the regenerated pair again in phase 3.
+committed claim-index pointers resolve
+committed narrative matches committed outputs
+
+--- 2. wipe generated outputs in the temp copy ---
+wiped outputs/*, SHA256SUMS, MANIFESTS.md
+
+--- 3. re-run the whole pipeline in the temp copy ---
+run_all.sh in temp copy: exit 0
+
+--- 4. byte-compare DETERMINISTIC regenerated files ---
+(Every generated file here is deterministic: no wall clocks,
+no randomness, no absolute paths. All of them are compared.)
+IDENTICAL outputs/results.json
+  SHA-256: 48ead476b2a82a909a9dde617b773e3de4701b560db4ab9086e733901e7622b4
+IDENTICAL outputs/inventory.txt
+  SHA-256: cad9609f746be7283b9738e74791d5652d5d0251260c0045b7bf50e1746ec291
+IDENTICAL outputs/provenance.json
+  SHA-256: 17aec2a3ff6ec16b9ad78472248f21c8ccadaec13b10d8e7fb5fad56f9972a6f
+IDENTICAL outputs/selftest.log
+  SHA-256: 9d797b960a34c926169feb412c03050802e01120b792dc85215ee7034fdc0575
+IDENTICAL outputs/audit.log
+  SHA-256: def1482f68195acef41424ee8dafc0e9439171aba9af561bf9506d9231b786fc
+
+--- 4b. RESULT lines in the regenerated logs ---
+regenerated logs contain the passing RESULT lines
+
+--- 5. regenerate the manifests in the temp copy and diff ---
+(The snapshot manifest is NOT diffed: fresh transcripts
+legitimately change its hashes. Only the deterministic
+manifests are byte-compared.)
+IDENTICAL SHA256SUMS (root manifest)
+IDENTICAL outputs/SHA256SUMS (per-outputs manifest)
+
+--- 6. manifest check WITH a .git present (carry-forward fix) ---
+temp copy is now a git checkout (.git present, committed)
+IDENTICAL SHA256SUMS with .git present (no .git entries leaked)
+no .git paths in regenerated manifest
+verify_digests.sh passes in the git checkout
+
+=== clean_reproduce.sh: REPRODUCIBLE — deterministic outputs byte-identical ===

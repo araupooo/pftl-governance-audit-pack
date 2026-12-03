@@ -1,0 +1,69 @@
+=== PFTL governance audit harness ===
+pinned source: postfiatorg/postfiatl1v2 @ ee0d559
+source dir: (relative path; absolute paths are never printed)
+
+CHECK pin/head PASS — checkout HEAD equals the pin — HEAD ee0d5592afcc
+CHECK quorum/consensus-formula PASS — bft_quorum_threshold computes (2n/3)+1 — crates/ordering_fast/src/lib.rs:345-353
+CHECK quorum/fault-tolerance PASS — bft_fault_tolerance computes (n-1)/3 — crates/ordering_fast/src/lib.rs:338-343
+CHECK quorum/n6-computed PASS — for n=6 the formulas give q=5, f=1 (computed, not asserted) — q=5 f=1
+CHECK quorum/n7-n10-computed PASS — for n=7 q=5 and for n=10 q=7 (runbook examples) — q(7)=5 q(10)=7
+CHECK quorum/governance-bft PASS — governance BFT quorum drafted by governance_bft_draft_quorum; first activation unanimous, then floor(2n/3)+1 — crates/node/src/governance.rs:123
+CHECK quorum/governance-bft-active PASS — governance_bft_quorum_v1_active gates the BFT quorum on the activation height — core_chain.rs:437
+CHECK quorum/pre-activation-unanimous PASS — EssentialSubsetConfig::all_of sets quorum = validators.len() (unanimous in the drafting tool) — crates/consensus_cobalt/src/core_types.rs:123
+CHECK quorum/lane-threshold PASS — external_lane_amendment_threshold computes floor(2n/3)+1 — crates/types/src/external_lane_types.rs:207-209
+CHECK quorum/pq-freeze PASS — pq_exit_freeze_quorum is floor(5n/6)+1 capped at n; n=6 -> 6 and n=7 -> 6 (integer division floors — the ceiling formula would give 7 at n=7) — crates/types/src/shielded_bridge_governance.rs:135; quorum(6)=6 quorum(7)=6
+CHECK quorum/solana PASS — decision_quorum: first release unanimous (validator_count); second release CLOSE/PAID/MIN_WITHDRAWAL/REFUND use the registry threshold — crates/types/src/solana_exit.rs:201-212
+CHECK kinds/handled-count PASS — governance_amendment_current_value handles 32 distinct kinds (counted from the code) — counted 32; crates/node/src/execution_actions.rs:2975-3097
+CHECK kinds/pq-family-arm PASS — governance_amendment_current_value has a PQ-family predicate arm (is_pq_rehearsal_kind), so the PQ_REHEARSAL_V1 table row is handled — crates/node/src/execution_actions.rs:2975-3097; shielded_bridge_governance.rs:153
+CHECK kinds/total-consts PASS — 39 GOVERNANCE_KIND_* constants are defined in crates/types/src — counted 39
+CHECK kinds/not-handled PASS — 7 defined kinds have no arm in the replay function (3 lane/egress prefixes + 4 record-type kinds) — not handled: GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT, GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_PREFIX_V1, GOVERNANCE_KIND_EXTERNAL_LANE_COMMITTEE_EPOCH_PREFIX_V1, GOVERNANCE_KIND_EXTERNAL_LANE_RELEASE_CAP_PREFIX_V1, GOVERNANCE_KIND_STORAGE_COMMITMENT_ACTIVATION, GOVERNANCE_KIND_STORAGE_COMMITMENT_CANCELLATION, GOVERNANCE_KIND_VAULT_BRIDGE_ROUTE_AUTHORITY_ACTIVATION_HEIGHT
+CHECK kinds/table-size PASS — replay-test classification table has 33 rows: 32 GOVERNANCE_KIND_* entries covering exactly the 32 handled kinds, plus one PQ rehearsal-family entry (PQ_REHEARSAL_V1, LastWinsPqFamily) — rows 33; other variants: []
+CHECK lifecycle/rejection-fn PASS — governance_amendment_rejection_with_genesis exists — crates/node/src/execution_actions.rs:2546
+CHECK lifecycle/paused PASS — a paused amendment is refused (governance_amendment_paused) — crates/node/src/execution_actions.rs:2830
+CHECK lifecycle/veto-window PASS — an amendment inside its veto window is refused (governance_amendment_veto_window) — crates/node/src/execution_actions.rs:2834
+CHECK lifecycle/activation-pending PASS — an amendment before its activation height is refused (governance_amendment_activation_pending) — crates/node/src/execution_actions.rs:2843
+CHECK lifecycle/after-block PASS — v2 / orchard-ingress / pfusdc activation heights must be strictly after the amendment block — 14 sites
+CHECK lifecycle/value-validation PASS — validate_amendment_value: authority_mode 0/1, pause kinds 0/1, other kinds nonzero — crates/consensus_cobalt/src/internal_validation.rs:1939
+CHECK lifecycle/lifecycle-validation PASS — validate_amendment_lifecycle exists (a paused amendment must declare activation or veto metadata) — crates/consensus_cobalt/src/internal_validation.rs:1991
+CHECK mutation/disabled PASS — apply_amendment returns PermissionDenied: direct governance state mutation is disabled — crates/node/src/governance.rs:332
+CHECK auth/signing PASS — governance authorizations are ML-DSA-65 signed with the V2 context, at the next-block-height slot, with the signing key bound to the registry record — crates/node/src/governance.rs:210
+CHECK registry/ops PASS — registry ops are admit/remove/suspend/reactivate/rotate_key — crates/consensus_cobalt/src/core_types.rs: admit@1040, remove@1041, suspend@1042, reactivate@1043, rotate_key@1044
+CHECK registry/certify PASS — certify_validator_registry_update requires distinct declared validators with support >= quorum — crates/consensus_cobalt/src/dabc_registry.rs:1458
+CHECK registry/amendment-certify PASS — certify_governance_amendment_with_lifecycle requires support >= config.quorum — crates/consensus_cobalt/src/trust_graph_governance.rs:1193
+CHECK registry/validation PASS — registry-update validation: nonzero height, 96-hex roots, roots must change, both scopes present — crates/consensus_cobalt/src/internal_validation.rs:2000; activation_height_nonzero=True, roots_96_hex=True, roots_must_change=True, scopes_present=True
+CHECK registry/ratify PASS — ratify_validator_set drafts a validator_set amendment with a lifecycle — crates/node/src/governance.rs:1; crates/consensus_cobalt/src/trust_graph_governance.rs:1067
+CHECK registry/apply-clears PASS — GovernanceState::apply on validator_set sets active_validator_count and CLEARS active_validators — crates/types/src/shielded_bridge_governance.rs:1595
+CHECK registry/admission-policy PASS — ValidatorAdmissionPolicy with controlled_testnet_v1 and evaluate_validator_admission exists — crates/consensus_cobalt/src/validator_admission_policy.rs: policy@33 evaluate@175
+CHECK registry/receipt-codes PASS — receipt codes validator_registry_update_pending and validator_registry_update_cannot_activate exist in code — crates/node/src/execution_actions.rs:1716:1725
+CHECK registry/one-pending-gated PASS — one-pending registry updates are gated on governance_bft_quorum_v1_active; the pending refusal, the 100,000-block horizon refusal, and the absence of any registry-update cancellation path — gate@1341; horizon@2298; cancel hits in registry files: 0; cancel hits in admission region: 0
+CHECK registry/solana-interlock PASS — Solana-exit interlock: verify_rotation_interlock and require_change_allowed exist — crates/node/src/solana_exit_governance.rs:480:547
+CHECK registry/one-pending-doc PASS — master-state: one registry update pending at a time, 100,000-block window, pending update cannot be cancelled — docs/status/master-state.md
+CHECK rotation/op-doc PASS — validator-registry doc: key rotation stages a new key and binds old/new key evidence — docs/governance/validator-registry.md
+CHECK rotation/example PASS — compromise-recovery example exists with suspend/rotate/reactivate lifecycle — crates/consensus_cobalt/examples/cobalt_key_compromise_recovery.rs
+CHECK rotation/no-auto PASS — no automatic compromise detection or rotation trigger in the code (0 hits for every automation pattern) — auto_rotat: 0; automatic rotation: 0; automatic key rotation: 0; auto-detect: 0; compromise detection: 0; detect_compromise: 0
+CHECK rotation/emergency-doc PASS — emergency key-rotation doc exists with the staged procedure — docs/validators/emergency-key-rotation.md
+CHECK emergency/no-halt PASS — no chain-wide halt / emergency-stop / circuit-breaker in the code (0 hits across the three governance crates, excluding tests) — 0 hits
+CHECK emergency/freeze-cap PASS — MAX_PQ_EXIT_FREEZE_BLOCKS is 604,800 blocks — crates/types/src/shielded_bridge_governance.rs:133
+CHECK emergency/freeze-days PASS — 604,800 blocks is 7.0 days at 1 s blocks (computed) — 7.0 days
+CHECK emergency/freeze-enforcement PASS — PQ exit freeze is enforced: elevated-quorum threshold and cap rejection receipts exist — crates/node/src/execution_actions.rs:1421:1431
+CHECK emergency/pause-kinds PASS — two subsystem pause kinds exist (orchard pool, atomic swap) with state flags — crates/types/src/shielded_bridge_governance.rs
+CHECK emergency/lane-cap-zero PASS — a lane cap of zero halts that lane's releases — crates/consensus_cobalt/src/internal_validation.rs
+CHECK vote/no-dissent PASS — certificates record only accept:true votes; no accept:false vote exists in the governance code — accept:true at trust_graph_governance.rs:1238 dabc_registry.rs:1499; accept:false hits: 0
+CHECK vote/no-tally PASS — no vote tally mechanism exists in the governance code (0 'tally' hits in the three governance files) — 0 hits
+CHECK fix489/replay-calls PASS — governance_amendment_current_value is called at 5 sites: a previous-value lookup during application, an activation-record construction, an activation-record verification, and two replay-based supersession/rollback expectation sites — 5 call sites: 2933, 3452, 3702, 3786, 3950; expectation sites: [3786, 3950]
+CHECK fix489/no-shortcut PASS — the duplicated shortcut list is absent from the code (0 hits) — 0 hits
+CHECK fix489/one-way-four PASS — the four one-way kinds named in the #489 commit message are all marked one-way in the GovernanceState accessor docs (the const doc comments mark a different four — recorded, not papered over) — const-doc one-way: GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT; accessor-doc one-way: GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT, GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT
+CHECK fix489/earliest-enumeration PASS — earliest-wins enumeration recorded from three sources; the counts disagree and the disagreement is recorded, not papered over — doc comments 7; test table 16; commit message 11; mismatch=True
+CHECK authority/modes PASS — authority modes are FOUNDATION=0 and COBALT_RATIFIED=1 — crates/types/src/shielded_bridge_governance.rs:247:248
+CHECK authority/transition PASS — Cobalt authority transition requires a future activation height, a lock hash, and a trust-graph root — crates/node/src/governance.rs:340
+CHECK authority/handoff-verify PASS — verify_cobalt_authority_history exists (COBALT_RATIFIED with no handoff record is invalid) — crates/node/src/cobalt_handoff.rs:576
+CHECK authority/verify-governance PASS — verify_governance exists and verifies Cobalt authority history + the amendment log — crates/node/src/governance.rs:2967
+CHECK veto/no-casting-path PASS — veto_until_height occurs only as a struct field, an initializer, a record/serialization field, a lifecycle check, an error-format use, a supersession/rollback check, a CLI drafting flag, a value pass-through, or the rejection check — no code path lets any party CAST a veto — struct_field=9; initializer=12; record_field=10; cli_flag=12; value_pass_through=20; rejection_check=1; lifecycle_check=2; error_format=3; supersession_rollback_check=3; other=0
+CHECK doc/c4-open PASS — runbook: the identity-receipt flow and ratification client are specified but not implemented (milestone C4 open) — docs/runbooks/public-operator-runbook.md:291
+CHECK doc/foundation-proposer PASS — runbook: the initial transition proposer is the Foundation-operated pipeline (availability/censorship dependency) — docs/runbooks/public-operator-runbook.md:285
+CHECK doc/validators-six PASS — validators overview: all six observed validators — docs/validators/overview.md:57
+CHECK doc/dga-no-live-effect PASS — verifiable-constitution: the Constitution lane decisions are no-live-effect — docs/governance/verifiable-constitution.md:29
+CHECK doc/successor-testnet PASS — runbook: no override authority exists; permanent quorum loss ends in a successor testnet — docs/runbooks/public-operator-runbook.md:269
+CHECK search/no-deposit PASS — no minimum-deposit, spam-resistance, or rate-limit on governance proposals in the governance code (0 hits) — 0 hits
+
+RESULT: all 63 checks PASSED (0 skipped)

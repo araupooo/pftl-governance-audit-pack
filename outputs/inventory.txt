@@ -1,0 +1,58 @@
+PFTL governance audit — counted inventory
+pinned source: postfiatorg/postfiatl1v2 @ ee0d559
+fix commit in pin: 39fcd379 (ancestor: True)
+
+Quorum (computed from the located formulas):
+  consensus quorum q(n) = floor(2n/3)+1: q(6)=5 q(7)=5 q(10)=7
+  fault tolerance f(n) = floor((n-1)/3): f(6)=1
+  PQ exit freeze quorum floor(5n/6)+1 capped at n: n=6 -> 6, n=7 -> 6
+
+Amendment kinds:
+  handled by governance_amendment_current_value: 32
+  defined GOVERNANCE_KIND_* constants: 39
+  not handled by the replay function: 7
+    - GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT
+    - GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_PREFIX_V1
+    - GOVERNANCE_KIND_EXTERNAL_LANE_COMMITTEE_EPOCH_PREFIX_V1
+    - GOVERNANCE_KIND_EXTERNAL_LANE_RELEASE_CAP_PREFIX_V1
+    - GOVERNANCE_KIND_STORAGE_COMMITMENT_ACTIVATION
+    - GOVERNANCE_KIND_STORAGE_COMMITMENT_CANCELLATION
+    - GOVERNANCE_KIND_VAULT_BRIDGE_ROUTE_AUTHORITY_ACTIVATION_HEIGHT
+
+Amendment-kind semantics (replay-test classification table):
+  rows: 33
+  EarliestWins: 16
+  LastWins: 13
+  LastWinsBinary: 3
+  LastWinsPqFamily: 1
+  other variants: []
+
+Earliest-wins enumeration (three sources disagree):
+  doc comments: 7
+  replay-test table: 16
+  #489 commit message: 11
+  mismatch: True
+  one-way kinds (const doc comments): 4; (accessor docs): 8
+
+Emergency toolkit:
+  chain-wide halt patterns found: 0 (expected 0)
+  PQ exit freeze cap: 604800 blocks = 7.0 days at 1 s blocks
+  pause kinds: orchard_pool_pause, atomic_swap_pause
+
+Veto occurrences by category (non-test code):
+  cli_flag: 12
+  error_format: 3
+  initializer: 12
+  lifecycle_check: 2
+  other: 0
+  record_field: 10
+  rejection_check: 1
+  struct_field: 9
+  supersession_rollback_check: 3
+  value_pass_through: 20
+
+Checks:
+  passed: 63
+  failed: 0
+  skipped: 0
+  total: 63
