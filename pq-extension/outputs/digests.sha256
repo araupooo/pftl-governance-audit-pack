@@ -1,0 +1,11 @@
+2cd5f584962603ee67376805f1958e816b7e36aa67bfa18ce0886d3ed76404b1  raw/SHA256SUMS
+a481ec2c48c84c38bcbc09affd054ff17a69e055cf7634e5b77d56bcba25dda5  raw/commit-api.json
+dbdcfef2aa711fcf2107ad91183e3169e375aaa2a2b77855f756566488a572bb  raw/pinned-head-ls-remote.txt
+92596a215488bdca8c4fffc4b3fc47ea7534038979a4c2d4c4c37b3f20eaff78  raw/release-api.json
+db8a71a1526f0ac234a209c622743418cb95e56e36e79a0cc197fe786cd99851  raw/release-keyset.json
+8254d8efd1c245b2fda2608961fc9bbba1611c58529dba45adf578e0330534fa  raw/release-manifest.json
+2eb2b04558e75fbcbc76381e6a13b30c96c1cef34f8737f40803f16156aa71e1  results.json
+c4a47ba14008d8b32116acb27175e5404f1c9920628c9a7593f146bd6fbca7a1  results.txt
+# binary sha256: 318a18b32195913e3b8ef477b4a30aa1043fe31ae6ad75bcf41224fb7c418e89 (raw/postfiat-node-linux-x86_64, downloaded input, not committed — hash recorded, file not committed)
+# run.log: hash it after the run exits, then append its line here
+a523eaf91c5a2f7ae998541731da799ddaa027934e4410ac153bd8c6be65c4d6  run.log

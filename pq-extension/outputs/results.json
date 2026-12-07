@@ -1,0 +1,1385 @@
+{
+  "baseline_carry": {
+    "after_block_lines": [
+      2623,
+      2644,
+      2653,
+      2663,
+      2672,
+      2690,
+      2699,
+      2740,
+      2749,
+      2758,
+      2767,
+      2827,
+      2838,
+      2848,
+      2857
+    ],
+    "after_block_sites": 15,
+    "authority": {
+      "cobalt_ratified_line": 257,
+      "foundation_line": 256,
+      "handoff_verify_line": 576,
+      "transition_line": 340,
+      "verify_governance_line": 2980
+    },
+    "docs": {
+      "c4_lines": [
+        329,
+        365
+      ],
+      "foundation_proposer_line": 323,
+      "successor_testnet_line": 307,
+      "validators_six_line": 57
+    },
+    "earliest_wins": {
+      "commit_message_assertion": 11,
+      "doc_comments": [
+        "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_ENFORCEMENT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_SOUND_CIRCUITS_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_RECIPIENT_FORMAT_V2_ACTIVATION_HEIGHT"
+      ],
+      "doc_count": 8,
+      "mismatch": true,
+      "test_table_count": 17
+    },
+    "emergency": {
+      "freeze_cap": 604800,
+      "freeze_cap_line": 142,
+      "freeze_days_at_1s": 7.0,
+      "freeze_enforcement_lines": [
+        1427,
+        1437
+      ],
+      "freeze_quorum_line": 144,
+      "freeze_quorum_n6": 6,
+      "freeze_quorum_n7": 6,
+      "halt_hits": 0,
+      "halt_patterns": [
+        "chain_halt",
+        "halt_chain",
+        "emergency_stop",
+        "emergency-stop"
+      ]
+    },
+    "fix489": {
+      "replay_call_lines": [
+        2996,
+        3521,
+        3771,
+        3855,
+        4019
+      ],
+      "replay_expectation_lines": [
+        3855,
+        4019
+      ],
+      "shortcut_hits": 0
+    },
+    "kinds": {
+      "earliest_wins_test_table": [
+        "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_ENFORCEMENT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_SOUND_CIRCUITS_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_BRIDGE_EXIT_ROOT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_CONSENSUS_V2_TIMEOUT_QC_MERGE_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_EXTERNAL_LANE_EXPORT_ROOT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_RECIPIENT_FORMAT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_RECIPIENT_FORMAT_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REPLICATED_STATE_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_SHIELDED_ATOMIC_BATCH_ACTIVATION_HEIGHT"
+      ],
+      "handled": [
+        "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_ENFORCEMENT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_MAX_NAV_AGE_BLOCKS",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_SOUND_CIRCUITS_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ATOMIC_SWAP_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ATOMIC_SWAP_PAUSE",
+        "GOVERNANCE_KIND_AUTHORITY_MODE",
+        "GOVERNANCE_KIND_BRIDGE_EXIT_ROOT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_BRIDGE_VERIFICATION_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_BRIDGE_WITNESS_EPOCH",
+        "GOVERNANCE_KIND_CONSENSUS_V2_TIMEOUT_QC_MERGE_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_CRYPTO_POLICY",
+        "GOVERNANCE_KIND_EXTERNAL_LANE_EXPORT_ROOT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ORCHARD_AWARE_BRIDGE_CLAIM_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ORCHARD_POOL_PAUSE",
+        "GOVERNANCE_KIND_PFUSDC_SOURCE_SERIES_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_RECIPIENT_FORMAT_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_RECIPIENT_FORMAT_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REJECTED_TX_FEE_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REJECTED_TX_FEE_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REPLICATED_STATE_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REQUIRE_MEMO_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REQUIRE_MEMO_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_SHIELDED_ATOMIC_BATCH_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_VALIDATOR_SET",
+        "GOVERNANCE_KIND_YOLO_TARGET_ACTIVATION_HEIGHT"
+      ],
+      "handled_count": 33,
+      "handled_fn_file": "crates/node/src/execution_actions.rs",
+      "handled_fn_span": [
+        3038,
+        3166
+      ],
+      "last_wins_test_table": [
+        "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_MAX_NAV_AGE_BLOCKS",
+        "GOVERNANCE_KIND_ATOMIC_SWAP_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_BRIDGE_VERIFICATION_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_BRIDGE_WITNESS_EPOCH",
+        "GOVERNANCE_KIND_CRYPTO_POLICY",
+        "GOVERNANCE_KIND_ORCHARD_AWARE_BRIDGE_CLAIM_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_PFUSDC_SOURCE_SERIES_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REJECTED_TX_FEE_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REJECTED_TX_FEE_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REQUIRE_MEMO_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_REQUIRE_MEMO_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_VALIDATOR_SET",
+        "GOVERNANCE_KIND_YOLO_TARGET_ACTIVATION_HEIGHT"
+      ],
+      "not_handled": [
+        "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_PREFIX_V1",
+        "GOVERNANCE_KIND_EXTERNAL_LANE_COMMITTEE_EPOCH_PREFIX_V1",
+        "GOVERNANCE_KIND_EXTERNAL_LANE_RELEASE_CAP_PREFIX_V1",
+        "GOVERNANCE_KIND_STORAGE_COMMITMENT_ACTIVATION",
+        "GOVERNANCE_KIND_STORAGE_COMMITMENT_CANCELLATION",
+        "GOVERNANCE_KIND_VAULT_BRIDGE_ROUTE_AUTHORITY_ACTIVATION_HEIGHT"
+      ],
+      "pq_family_row": [
+        "PQ_REHEARSAL_V1"
+      ],
+      "table_rows": 34,
+      "table_semantics": {
+        "EarliestWins": 17,
+        "LastWins": 13,
+        "LastWinsBinary": 3,
+        "LastWinsPqFamily": 1,
+        "other": []
+      },
+      "total_consts": 40
+    },
+    "lifecycle": {
+      "activation_condition_line": 2876,
+      "activation_receipt_line": 2878,
+      "paused_condition_line": 2861,
+      "paused_condition_lines": [
+        2861,
+        3778
+      ],
+      "paused_receipt_line": 2863,
+      "rejection_fn_line": 2569,
+      "veto_condition_line": 2867,
+      "veto_receipt_line": 2869
+    },
+    "one_way": {
+      "accessor_doc": [
+        "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ASSET_ORCHARD_SOUND_CIRCUITS_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT"
+      ],
+      "accessor_doc_count": 9,
+      "commit_four_in_accessor_doc": true,
+      "commit_message": [
+        "GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT"
+      ],
+      "const_doc": [
+        "GOVERNANCE_KIND_ASSET_ORCHARD_SOUND_CIRCUITS_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT",
+        "GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT"
+      ],
+      "const_doc_count": 5
+    },
+    "quorum": {
+      "all_of_line": 123,
+      "bft_active_line": 439,
+      "draft_quorum_line": 123,
+      "fault_span": [
+        338,
+        343
+      ],
+      "formula_span": [
+        345,
+        353
+      ],
+      "n10_q": 7,
+      "n6": {
+        "f": 1,
+        "q": 5
+      },
+      "n7_q": 5
+    },
+    "registry_ops": {
+      "admit": 1040,
+      "reactivate": 1043,
+      "remove": 1041,
+      "rotate_key": 1044,
+      "suspend": 1042
+    },
+    "veto": {
+      "by_category": {
+        "cli_flag": 12,
+        "error_format": 3,
+        "initializer": 15,
+        "lifecycle_check": 2,
+        "other": 0,
+        "record_field": 10,
+        "rejection_check": 1,
+        "struct_field": 9,
+        "supersession_rollback_check": 3,
+        "value_pass_through": 20
+      },
+      "other": [],
+      "total_occurrences": 75
+    },
+    "vote": {
+      "accept_false_hits": 0,
+      "accept_true_lines": {
+        "dabc_registry.rs": 1499,
+        "trust_graph_governance.rs": 1238
+      },
+      "tally_hits": 0
+    }
+  },
+  "check_records": [
+    {
+      "detail": "HEAD 3e0eeaffd1ed",
+      "id": "pin/head",
+      "name": "checkout HEAD equals the pin",
+      "status": "PASS"
+    },
+    {
+      "detail": "api sha=3e0eeaffd1ed date=2026-12-06T01:50:00Z",
+      "id": "pin/api",
+      "name": "GitHub API commit record agrees with the pin (sha, subject, date)",
+      "status": "PASS"
+    },
+    {
+      "detail": "ls-remote HEAD 3e0eeaffd1ed",
+      "id": "pin/ls-remote",
+      "name": "ls-remote HEAD agrees with the pin",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/ordering_fast/src/lib.rs:345-353",
+      "id": "base/quorum-formula",
+      "name": "bft_quorum_threshold computes (2n/3)+1",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/ordering_fast/src/lib.rs:338-343",
+      "id": "base/fault-tolerance",
+      "name": "bft_fault_tolerance computes (n-1)/3",
+      "status": "PASS"
+    },
+    {
+      "detail": "q=5 f=1",
+      "id": "base/quorum-n6",
+      "name": "for n=6 the formulas give q=5, f=1 (computed, not asserted)",
+      "status": "PASS"
+    },
+    {
+      "detail": "q(7)=5 q(10)=7",
+      "id": "base/quorum-n7-n10",
+      "name": "for n=7 q=5 and for n=10 q=7 (runbook examples)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/node/src/governance.rs:123",
+      "id": "base/governance-bft-draft",
+      "name": "governance_bft_draft_quorum exists at governance.rs:123",
+      "status": "PASS"
+    },
+    {
+      "detail": "core_chain.rs:439",
+      "id": "base/governance-bft-active",
+      "name": "governance_bft_quorum_v1_active gates the BFT quorum (now core_chain.rs:439, was :437 at the baseline pin)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/consensus_cobalt/src/core_types.rs:123",
+      "id": "base/pre-activation-unanimous",
+      "name": "EssentialSubsetConfig::all_of sets quorum = validators.len() (now :123, function moved to :116)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/consensus_cobalt/src/core_types.rs: admit@1040, remove@1041, suspend@1042, reactivate@1043, rotate_key@1044",
+      "id": "base/registry-ops",
+      "name": "registry ops are admit/remove/suspend/reactivate/rotate_key (core_types.rs:1040-1044, unchanged)",
+      "status": "PASS"
+    },
+    {
+      "detail": "counted 33; crates/node/src/execution_actions.rs:3038-3166",
+      "id": "base/kinds-handled",
+      "name": "governance_amendment_current_value handles 33 kinds (was 32; fn span execution_actions.rs:3038-3166)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/node/src/execution_actions.rs:3038-3166",
+      "id": "base/kinds-pq-family-arm",
+      "name": "replay function has the is_pq_rehearsal_kind predicate arm",
+      "status": "PASS"
+    },
+    {
+      "detail": "counted 40",
+      "id": "base/kinds-total-consts",
+      "name": "40 GOVERNANCE_KIND_* constants defined in crates/types/src (was 39; new: ASSET_ORCHARD_SOUND_CIRCUITS_V1)",
+      "status": "PASS"
+    },
+    {
+      "detail": "not handled: GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_ACTIVATION_HEIGHT, GOVERNANCE_KIND_ASSET_ORCHARD_EGRESS_POLICY_PREFIX_V1, GOVERNANCE_KIND_EXTERNAL_LANE_COMMITTEE_EPOCH_PREFIX_V1, GOVERNANCE_KIND_EXTERNAL_LANE_RELEASE_CAP_PREFIX_V1, GOVERNANCE_KIND_STORAGE_COMMITMENT_ACTIVATION, GOVERNANCE_KIND_STORAGE_COMMITMENT_CANCELLATION, GOVERNANCE_KIND_VAULT_BRIDGE_ROUTE_AUTHORITY_ACTIVATION_HEIGHT",
+      "id": "base/kinds-not-handled",
+      "name": "7 defined kinds have no arm (same names as baseline: 3 prefixes + 4 record-type kinds)",
+      "status": "PASS"
+    },
+    {
+      "detail": "rows 34; other variants: []",
+      "id": "base/kinds-table-size",
+      "name": "replay-test classification table has 34 rows (17 EW / 13 LW / 3 LWB / 1 LWPF): 33 GOVERNANCE_KIND_* entries covering exactly the 33 handled kinds, plus PQ_REHEARSAL_V1",
+      "status": "PASS"
+    },
+    {
+      "detail": "const-doc one-way: GOVERNANCE_KIND_ASSET_ORCHARD_SOUND_CIRCUITS_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT; accessor-doc one-way: GOVERNANCE_KIND_ASSET_GATE_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_ASSET_ORCHARD_SOUND_CIRCUITS_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_FASTPAY_COMMITTEE_RULES_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_FASTPAY_FEE_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_FASTPAY_RECOVERY_V2_ACTIVATION_HEIGHT, GOVERNANCE_KIND_GOVERNANCE_BFT_QUORUM_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_NAVCOIN_VAULT_SAFETY_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_NFT_SCALING_V1_ACTIVATION_HEIGHT, GOVERNANCE_KIND_ORCHARD_INGRESS_BINDING_V1_ACTIVATION_HEIGHT",
+      "id": "base/one-way-four",
+      "name": "the four one-way kinds named in the #489 commit message are all marked one-way in the accessor docs (const docs mark 5, accessor docs mark 9 \u2014 recorded, not papered over)",
+      "status": "PASS"
+    },
+    {
+      "detail": "doc comments 8 (expected 8); test table 17; commit message 11; mismatch=True",
+      "id": "base/earliest-enumeration",
+      "name": "earliest-wins enumeration recorded from three sources; the counts disagree and the disagreement is recorded",
+      "status": "PASS"
+    },
+    {
+      "detail": "struct_field=9; initializer=15; record_field=10; cli_flag=12; value_pass_through=20; rejection_check=1; lifecycle_check=2; error_format=3; supersession_rollback_check=3; other=0",
+      "id": "base/veto-75",
+      "name": "veto_until_height occurs 75 times in non-test code, 0 unclassified \u2014 no code path lets any party CAST a veto (was 72; +3 initializers)",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 hits",
+      "id": "base/no-halt",
+      "name": "no chain-wide halt / emergency-stop / circuit-breaker in the code (0 hits across the three governance crates, excluding tests)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/types/src/shielded_bridge_governance.rs:142",
+      "id": "base/freeze-cap",
+      "name": "MAX_PQ_EXIT_FREEZE_BLOCKS is 604,800 blocks (shielded_bridge_governance.rs:142, was :133)",
+      "status": "PASS"
+    },
+    {
+      "detail": "7.0 days",
+      "id": "base/freeze-days",
+      "name": "604,800 blocks is 7.0 days at 1 s blocks (computed)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/types/src/shielded_bridge_governance.rs:144; quorum(6)=6 quorum(7)=6",
+      "id": "base/freeze-quorum",
+      "name": "pq_exit_freeze_quorum is floor(5n/6)+1 capped at n; n=6 -> 6 and n=7 -> 6 (shielded_bridge_governance.rs:144)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/node/src/execution_actions.rs:1427:1437",
+      "id": "base/freeze-enforcement",
+      "name": "PQ exit freeze is enforced: elevated-quorum threshold and cap rejection receipts exist (:1427, :1437)",
+      "status": "PASS"
+    },
+    {
+      "detail": "accept:true at trust_graph_governance.rs:1238 dabc_registry.rs:1499; accept:false hits: 0",
+      "id": "base/no-dissent",
+      "name": "certificates record only accept:true votes; no accept:false vote exists in the governance code",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 hits",
+      "id": "base/no-tally",
+      "name": "no vote tally mechanism exists in the governance code (0 'tally' hits in the three governance files)",
+      "status": "PASS"
+    },
+    {
+      "detail": "5 call sites: 2996, 3521, 3771, 3855, 4019; expectation sites: [3855, 4019]",
+      "id": "base/fix489-replay-calls",
+      "name": "governance_amendment_current_value is called at 5 sites (:2996, :3521, :3771, :3855, :4019), two of them replay-based supersession/rollback expectation sites",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 hits",
+      "id": "base/fix489-no-shortcut",
+      "name": "the duplicated shortcut list is absent from the code (0 hits)",
+      "status": "PASS"
+    },
+    {
+      "detail": "15 sites",
+      "id": "base/after-block-15",
+      "name": "activation heights must be strictly after the amendment block at 15 sites (was 14; new: sound-circuits :2848)",
+      "status": "PASS"
+    },
+    {
+      "detail": "rejection@2569",
+      "id": "base/lifecycle",
+      "name": "lifecycle rejections hold: rejection fn :2569; paused condition :2861 / receipt :2863; veto condition :2867 / receipt :2869; activation condition :2876 / receipt :2878",
+      "status": "PASS"
+    },
+    {
+      "detail": "transition@340",
+      "id": "base/authority",
+      "name": "authority modes FOUNDATION=0 / COBALT_RATIFIED=1 (:256-257); Cobalt transition created at governance.rs:340; history verified at cobalt_handoff.rs:576; verify_governance at governance.rs:2980",
+      "status": "PASS"
+    },
+    {
+      "detail": "runbook:323",
+      "id": "base/docs",
+      "name": "docs hold: six validators (overview.md:57); Foundation initial proposer (runbook :323); no override authority + successor testnet (runbook :307-310); C4 open (:329, :365)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/types/src/shielded_bridge_governance.rs:1604; mutating: VALIDATOR_SET, CRYPTO_POLICY, BRIDGE_WITNESS_EPOCH, AUTHORITY_MODE, ORCHARD_POOL_PAUSE, ATOMIC_SWAP_PAUSE",
+      "id": "gov/param-mutating-six",
+      "name": "GovernanceState::apply mutates scalar/flag state for exactly six kinds (validator count, crypto-policy version, witness epoch, authority mode, two pauses); everything else is `_ => {}` for those fields, and every applied amendment also appends to history",
+      "status": "PASS"
+    },
+    {
+      "detail": "height kinds: 26; non-height: GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_MAX_NAV_AGE_BLOCKS, GOVERNANCE_KIND_ATOMIC_SWAP_PAUSE, GOVERNANCE_KIND_AUTHORITY_MODE, GOVERNANCE_KIND_BRIDGE_WITNESS_EPOCH, GOVERNANCE_KIND_CRYPTO_POLICY, GOVERNANCE_KIND_ORCHARD_POOL_PAUSE, GOVERNANCE_KIND_VALIDATOR_SET",
+      "id": "gov/param-activation-heights",
+      "name": "26 of the 33 handled kinds are *_ACTIVATION_HEIGHT; the other 7 are the scalar/pauses/NAV kinds",
+      "status": "PASS"
+    },
+    {
+      "detail": "const@214 (also referenced at :2258)",
+      "id": "gov/param-nav-age",
+      "name": "ASSET_ORCHARD_PRICING_MAX_NAV_AGE_BLOCKS is the one non-height tunable numeric bound (const :214, handled, accessor :2253)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/types/src/external_lane_types.rs: release-cap prefix const :48, committee-epoch prefix const :50",
+      "id": "gov/param-lane-prefix",
+      "name": "lane-cap / committee-epoch prefix kinds are NOT handled by the replay function and are gated by the lane threshold floor(2n/3)+1 (external_lane_types.rs:207-209)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/consensus_cobalt/src/internal_validation.rs:1940-1990; authority_mode_0_or_1=True, fastpay_recovery_schema_1=True, fastswap_bootstrap_schema_1=True, lane_cap_zero_halts=True, other_kinds_nonzero=True, pq_rehearsal_nonzero_exempt=True, freeze_until_nonzero_exempt=True",
+      "id": "gov/param-value-rules",
+      "name": "validate_amendment_value (:1940): authority_mode 0/1, FastPay recovery / FastSwap bootstrap schema 1, lane cap zero halts the lane, other kinds nonzero (except PQ-rehearsal kinds and PQ_EXIT_FREEZE_UNTIL_V1)",
+      "status": "PASS"
+    },
+    {
+      "detail": "lifecycle@1992 registry@2001",
+      "id": "gov/param-validation-fns",
+      "name": "validate_amendment_lifecycle at :1992; registry-update validation at :2001",
+      "status": "PASS"
+    },
+    {
+      "detail": "ratify_governance@26; ratify_validator_set@1; ratify_solana_exit_decision@177; create_fastswap_governance_bootstrap@553; create_fastpay_recovery_governance_bootstrap@637; create_validator_registry_update@961; create_vault_bridge_route_profile_governance@808",
+      "id": "gov/param-drafters",
+      "name": "any validator can draft via ratify_governance and the kind-specific drafters (7 functions, lines as recorded)",
+      "status": "PASS"
+    },
+    {
+      "detail": "sign@210 apply_amendment@332",
+      "id": "gov/upgrade-signing",
+      "name": "governance authorizations are ML-DSA-65 signed with the V2 context, at the next-block-height slot, key bound to the registry record (governance.rs:210); direct state mutation is disabled (apply_amendment PermissionDenied, :332)",
+      "status": "PASS"
+    },
+    {
+      "detail": "keyset@1053-1113 manifest_verify@1115",
+      "id": "gov/upgrade-binary-2of3",
+      "name": "binary upgrades need 2-of-3 ML-DSA-65 release signatures (keyset rules :1053-1110: threshold >= 2, total >= 3, ML-DSA-65; manifest verified at :1115); CI builds and signs nothing (release-build.yml:8-10)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/node/src/release_upgrade.rs:1148-1169",
+      "id": "gov/upgrade-rollout-modes",
+      "name": "manifest rollout is rolling (activation_height=null, halt_if_missed=false) or activation_height (activation_height>=1, advance_warning_blocks>=1, halt_if_missed=true) \u2014 release_upgrade.rs:1148-1169",
+      "status": "PASS"
+    },
+    {
+      "detail": "backup@34",
+      "id": "gov/upgrade-old-releases",
+      "name": "old releases are kept: backup dir :34, snapshot fn :1760, rollback exit 5 (:87), old binary restarts with every vote it had cast (:2020-2021), signing records/key files never backed up or rolled back (test :3889), sequence unit test (:4243)",
+      "status": "PASS"
+    },
+    {
+      "detail": "hits (excl. tests): 0; (incl. tests): 0",
+      "id": "gov/treasury-no-hits",
+      "name": "no treasury control in the L1 governance code: 0 hits for 'treasury' across crates/node/src, crates/types/src, crates/consensus_cobalt/src (including tests)",
+      "status": "PASS"
+    },
+    {
+      "detail": "matches: []",
+      "id": "gov/treasury-no-kind",
+      "name": "no GOVERNANCE_KIND_* names a treasury, fund, mint, or burn",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/pft-token-contracts/README.md",
+      "id": "gov/treasury-token-contracts",
+      "name": "the ERC-20 token contracts fix the supply at construction to the treasury, with no privileged role (README :23, :25, :29-31)",
+      "status": "PASS"
+    },
+    {
+      "detail": "line 85",
+      "id": "gov/treasury-lock-contract",
+      "name": "the lock contract has no privileged role and only `release` lowers its balance (PFTLockV1.sol:69-85)",
+      "status": "PASS"
+    },
+    {
+      "detail": "source: crates/pft-token-contracts/deployments/pft-token-base-84532/deployment.json (test deployment record, Base Sepolia chain 84532)",
+      "id": "gov/treasury-safe-secondary",
+      "name": "treasury Safe is a published fact (SECONDARY): 2 owners, threshold 2 (unanimous), Base Sepolia test deployment \u2014 values recorded from the deployment record, not re-measured",
+      "status": "PASS"
+    },
+    {
+      "detail": "key_record@138",
+      "id": "gov/keyholder-validator",
+      "name": "validator keys are ML-DSA-65, generated locally (create_validator_key_record, storage_commit.rs:138-147, ml_dsa_65_keygen()); onboarding creates distinct master and validator key files (governance.rs:2488-2531)",
+      "status": "PASS"
+    },
+    {
+      "detail": "docs/release-process.md:55-60",
+      "id": "gov/keyholder-release",
+      "name": "release keys: three roles (release lead, independent builder, security custodian), threshold 2 of 3, all held by one person today (release-process.md:55-60)",
+      "status": "PASS"
+    },
+    {
+      "detail": "line 50",
+      "id": "gov/keyholder-keyset-install",
+      "name": "the release keyset is installed at /etc/postfiat/release-keyset.json, mode 0644, root-owned (validator-rpc-profiles-v1.md:50)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/types/src/shielded_bridge_governance.rs: orchard-pool const :255, atomic-swap const :254",
+      "id": "gov/emergency-pauses",
+      "name": "two subsystem pause kinds exist (orchard pool, atomic swap) with state flags (shielded_bridge_governance.rs:254-255)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/consensus_cobalt/src/internal_validation.rs",
+      "id": "gov/emergency-lane-cap-zero",
+      "name": "a lane cap of zero halts that lane's releases",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/consensus_cobalt/src/core_types.rs:1042",
+      "id": "gov/emergency-suspend",
+      "name": "registry `suspend` exists (core_types.rs:1042)",
+      "status": "PASS"
+    },
+    {
+      "detail": "release_upgrade.rs: 0; signature.rs: 0; verify-release: 0",
+      "id": "sign/ed25519-release-zero",
+      "name": "release signing is ML-DSA-65-only: 0 Ed25519 hits in the three release-path files",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 hits",
+      "id": "sign/ed25519-no-dep",
+      "name": "no ed25519 dependency in crates/crypto_provider/Cargo.toml",
+      "status": "PASS"
+    },
+    {
+      "detail": "verify-release ML-DSA-65 lines: [14, 43, 71]",
+      "id": "sign/algorithm-consts",
+      "name": "release path algorithm constant is ML-DSA-65 (crypto_provider lib.rs:25); manifest context is postfiat-l1-v2/release-manifest/v3 (release_upgrade.rs:25); the first-install verifier requires ML-DSA-65 (scripts/verify-release)",
+      "status": "PASS"
+    },
+    {
+      "detail": "1 hits: benchmarks/state-engine/pfchk3-quiet-9950x/machine.txt:9",
+      "id": "sign/firmware-one-hit",
+      "name": "no firmware signing anywhere: exactly 1 'firmware' hit in the whole tree \u2014 a benchmark machine's disk firmware version (machine.txt:9)",
+      "status": "PASS"
+    },
+    {
+      "detail": "firmware files: []; hybrid files: []",
+      "id": "sign/firmware-no-files",
+      "name": "0 files named *firmware* and 0 files named *hybrid* in the tree; there is no firmware artifact in the release set",
+      "status": "PASS"
+    },
+    {
+      "detail": "639 matching lines",
+      "id": "sign/ed25519-tree-639",
+      "name": "Ed25519 occurs in 639 matching lines tree-wide (text files, excluding .git and binaries) \u2014 none in any governance or release-signing path",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/node/src/validator_receipt.rs:9, :217-218",
+      "id": "sign/ed25519-receipt",
+      "name": "the only governance-adjacent Ed25519 use is the offline two-key receipt: validator_receipt.rs:9 imports the Ed25519 key, :217 parses the old master signature and :218 verifies it, the header says 'This grants no admission', and the spec says signature validity alone does not grant admission; the receipt is reachable only via the offline CLI and no call to check_json exists in the RPC paths",
+      "status": "PASS"
+    },
+    {
+      "detail": "supported schemes: ['ML-DSA-65', 'ML-DSA-87', 'SLH-DSA-SHA2-256s', 'SLH-DSA-SHAKE-256s']",
+      "id": "sign/ed25519-refused",
+      "name": "the crypto provider refuses Ed25519 as a scheme (signature/tests.rs:83, :152 list it among algorithm ids that must be refused); supported schemes are ML-DSA-65/87 and SLH-DSA-256s",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/node/src/release_upgrade.rs:1053-1113",
+      "id": "sign/keyset-format",
+      "name": "keyset rules enforce threshold >= 2, total >= 3, ML-DSA-65 (validate_release_keyset_v1, release_upgrade.rs:1053-1110)",
+      "status": "PASS"
+    },
+    {
+      "detail": "gate :2345 (also asserted in the unit test at :4262); conflict :2358 (test :4269); up_to_date :2365",
+      "id": "sign/sequence-gate",
+      "name": "sequence gate: lower sequence refused with release_downgrade, exit 3 (:2343-2354); equal sequence + different id refused with release_sequence_conflict (:2355-2364); equal + same id is up_to_date (:2365); unit test at :4243-4276",
+      "status": "PASS"
+    },
+    {
+      "detail": "occurrences at [192, 932, 988, 3637, 4656]",
+      "id": "sign/min-compat-carried",
+      "name": "min_compatible_protocol_version is carried, not enforced: 5 occurrences, all field declarations, struct-init copies, or test literals (:192, :932, :988, :3637, :4656) \u2014 no comparison against the installed binary's protocol version",
+      "status": "PASS"
+    },
+    {
+      "detail": "files: ['crates/node/src/main_parts/cli_dispatch_parts/group_05.rs', 'crates/node/src/release_upgrade.rs', 'crates/node/src/validator_top.rs']",
+      "id": "sign/halt-if-missed-manifest-only",
+      "name": "halt_if_missed has no runtime enforcement site: outside release_upgrade.rs (manifest validation/reporting) and group_05.rs (manifest creation), the only other occurrence in crates/node/src is a test fixture (validator_top.rs:1639)",
+      "status": "PASS"
+    },
+    {
+      "detail": "crates/node/src/main_parts/cli_dispatch_parts/group_05.rs:3394",
+      "id": "sign/keygen-release",
+      "name": "release keys are created by `release-key-create` (group_05.rs:3394-3440): ml_dsa_65_keygen(), private half owner-only (mode 0o600), never printed, never overwritten",
+      "status": "PASS"
+    },
+    {
+      "detail": "rotation fns @725",
+      "id": "sign/key-rotation",
+      "name": "keyset rotation needs two signers of the current keyset (release_keyset_rotation_signing_bytes :725, sign_release_keyset_rotation :733, verify_release_keyset_rotation :755, context postfiat-l1-v2/release-keyset-rotation/v1; release-process.md:209-212)",
+      "status": "PASS"
+    },
+    {
+      "detail": "release_upgrade.rs: 0; release-process.md: 0",
+      "id": "sign/key-revocation-absent",
+      "name": "no release-key revocation list, expiry-driven retirement, or per-key disable: 0 'revok' hits in release_upgrade.rs and release-process.md (the one profiles-doc hit is a reward-eligibility table (validator-rpc-profiles-v1.md:333), unrelated)",
+      "status": "PASS"
+    },
+    {
+      "detail": "docs/validators/emergency-key-rotation.md; crates/consensus_cobalt/examples/cobalt_key_compromise_recovery.rs",
+      "id": "sign/compromise-validator-procedure",
+      "name": "validator-key compromise procedure exists (emergency-key-rotation.md) with a worked suspend -> rotate -> reactivate example",
+      "status": "PASS"
+    },
+    {
+      "detail": "rehearsal pointer at docs/validators/emergency-key-rotation.md:34",
+      "id": "sign/compromise-rehearsal-untestable",
+      "name": "rehearsal evidence is outside the repo \u2014 recorded, not claimed (emergency-key-rotation.md states the reports are archived outside this repository)",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 hits",
+      "id": "sign/compromise-release-none",
+      "name": "no release-key compromise procedure exists: 0 'compromis' hits in release-process.md, release_upgrade.rs, and validator-rpc-profiles-v1.md",
+      "status": "PASS"
+    },
+    {
+      "detail": "independent builder, security custodian. Post Fiat is one developer today, and",
+      "id": "sign/one-person-keys",
+      "name": "one person holds all three release keys (release-process.md:55-60)",
+      "status": "PASS"
+    },
+    {
+      "detail": "can be merged by its author without review. With one developer there is no",
+      "id": "sign/no-branch-protection",
+      "name": "no branch protection on main: a pull request can be merged by its author without review (release-process.md:220-226)",
+      "status": "PASS"
+    },
+    {
+      "detail": "auto_rotat: 0; automatic rotation: 0; automatic key rotation: 0; compromise detection: 0; detect_compromise: 0; auto-detect: 2",
+      "id": "sign/no-auto-rotation",
+      "name": "no automatic compromise detection or rotation trigger (0 hits for every automation pattern; 'auto-detect' has 2 hits, both a CLI --validators-file test comment in rpc_sdk/src/main.rs:4306, :4324)",
+      "status": "PASS"
+    },
+    {
+      "detail": "tag=v0.5.0-devnet2 published_at=2026-11-28T19:36:29Z assets=8",
+      "id": "live/release-meta",
+      "name": "release v0.5.0-devnet2 metadata: published 2026-11-28T19:36:29Z, 8 assets",
+      "status": "PASS"
+    },
+    {
+      "detail": "release_id=v0.5.0-devnet2",
+      "id": "live/manifest-fields",
+      "name": "published manifest fields: schema v3, sequence 3, git revision 9f04bf2a (older than the pinned HEAD \u2014 recorded, not an error), protocol 1, min-compatible 1",
+      "status": "PASS"
+    },
+    {
+      "detail": "signers=['release-lead-1', 'independent-builder-2', 'security-custodian-3']",
+      "id": "live/keyset-fields",
+      "name": "published keyset fields: schema v1, ML-DSA-65, keyset id matches the manifest, 3 distinct signers, threshold 2, signing context matches",
+      "status": "PASS"
+    },
+    {
+      "detail": "count=2 signers=['release-lead-1', 'independent-builder-2']",
+      "id": "live/manifest-two-signatures",
+      "name": "published manifest carries exactly 2 signatures from distinct signers",
+      "status": "PASS"
+    },
+    {
+      "detail": "alg=True pinned_key=True verify=True",
+      "id": "live/signature-release-lead-1",
+      "name": "published manifest signature verifies: release-lead-1",
+      "status": "PASS"
+    },
+    {
+      "detail": "alg=True pinned_key=True verify=True",
+      "id": "live/signature-independent-builder-2",
+      "name": "published manifest signature verifies: independent-builder-2",
+      "status": "PASS"
+    },
+    {
+      "detail": "verified=['independent-builder-2', 'release-lead-1']",
+      "id": "live/threshold-met",
+      "name": "verified signers meet the 2-of-3 threshold",
+      "status": "PASS"
+    },
+    {
+      "detail": "key hex lens=[3904, 3904, 3904]",
+      "id": "live/key-sizes",
+      "name": "public keys are 1952 bytes and signatures 3309 bytes (ML-DSA-65 sizes)",
+      "status": "PASS"
+    },
+    {
+      "detail": "window=[1795894357, 1803670357]",
+      "id": "live/validity-window",
+      "name": "manifest validity window covers the verification time (window bounds recorded; the check time itself is not stored, to keep results.json timestamp-free)",
+      "status": "PASS"
+    },
+    {
+      "detail": "size=78323408 sha256=318a18b32195913e3b8ef477b4a30aa1043fe31ae6ad75bcf41224fb7c418e89",
+      "id": "live/binary",
+      "name": "published x86_64 binary: size and SHA-256 match the manifest, it is a 64-bit ELF x86-64, and the SHA256SUMS entry matches (binary not committed; hash only)",
+      "status": "PASS"
+    },
+    {
+      "detail": "reason=1 valid, need 2",
+      "id": "live/neg-one-signature-removed",
+      "name": "negative case one-signature-removed is rejected",
+      "status": "PASS"
+    },
+    {
+      "detail": "reason=signer release-lead-1 signature does not verify",
+      "id": "live/neg-tampered-artifact-hash",
+      "name": "negative case tampered-artifact-hash is rejected",
+      "status": "PASS"
+    },
+    {
+      "detail": "reason=signer release-lead-1 not under pinned key",
+      "id": "live/neg-keyset-key-replaced",
+      "name": "negative case keyset-key-replaced is rejected",
+      "status": "PASS"
+    },
+    {
+      "detail": "reason=signer release-lead-1 unknown/duplicate",
+      "id": "live/neg-duplicate-signature",
+      "name": "negative case duplicate-signature is rejected",
+      "status": "PASS"
+    },
+    {
+      "detail": "reason=validity window",
+      "id": "live/neg-expired-manifest",
+      "name": "negative case expired-manifest is rejected",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "id": "live/neg-wrong-context",
+      "name": "negative case signature-under-wrong-context is rejected",
+      "status": "PASS"
+    },
+    {
+      "detail": "mean=24313.9 us/verify, 41 verifies/sec, two sequential verifies ~= 48.63 ms (an estimate, not an observed quorum operation)",
+      "id": "live/timing-verify",
+      "name": "ML-DSA-65 verify mean measured (200 runs, this machine, this run \u2014 not copied from any earlier figure)",
+      "status": "PASS"
+    },
+    {
+      "detail": "keygen mean=19515.7 us, sign mean=84723.8 us",
+      "id": "live/timing-keygen-sign",
+      "name": "ML-DSA-65 keygen/sign means measured (20 runs each)",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "id": "sim/S1-lower-refused",
+      "name": "SIMULATION S1: installed seq 3, candidate seq 2 -> refused:release_downgrade",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "id": "sim/S2-equal-different-refused",
+      "name": "SIMULATION S2: installed seq 3, candidate seq 3, different id -> refused:release_sequence_conflict",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "id": "sim/S3-equal-same-up-to-date",
+      "name": "SIMULATION S3: installed seq 3, candidate seq 3, same id -> up_to_date",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "id": "sim/S4-higher-accepted",
+      "name": "SIMULATION S4: installed seq 3, candidate seq 4 -> upgrade_accepted",
+      "status": "PASS"
+    },
+    {
+      "detail": "documented-gate outcome=upgrade_accepted",
+      "id": "sim/S5-protocol-lowering-not-stopped",
+      "name": "SIMULATION S5: candidate seq 4 with protocol_version 0 (lower than installed 1) is NOT stopped by the documented sequence gate \u2014 outcome upgrade_accepted, demonstrating that the sequence-only gate cannot reject a protocol regression",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 Ed25519 in the 3 release-path files; no ed25519 dependency; keyset rules enforce ML-DSA-65 (release_upgrade.rs:1053-1110).",
+      "id": "mig/M-1",
+      "name": "M-1 Release-path algorithm reality \u2014 status: ML-DSA-65-only established; hybrid and Ed25519-only not built",
+      "status": "PASS"
+    },
+    {
+      "detail": "sign_governance_amendment_authorization (governance.rs:210, context V2); crypto provider refuses Ed25519 as a scheme (signature/tests.rs:83, :152).",
+      "id": "mig/M-2",
+      "name": "M-2 Governance authorization algorithm \u2014 status: ML-DSA-65-only",
+      "status": "PASS"
+    },
+    {
+      "detail": "FIPS 204 status is a standards fact, not present in the pinned tree; SECONDARY: ML-DSA-65 is FIPS 204 (release-signing pack M-20, verified live 2026-12-07) and Ed25519 is classical (not quantum-resistant). A hybrid hedges ML-DSA cryptanalysis risk; Ed25519-only fails this criterion outright.",
+      "id": "mig/M-3",
+      "name": "M-3 Quantum resistance of the signature layer",
+      "status": "UNTESTABLE"
+    },
+    {
+      "detail": "One algorithm constant (ML-DSA-65), one manifest schema (postfiat.release_manifest.v3), one keyset schema (postfiat.release_keyset.v1).",
+      "id": "mig/M-4",
+      "name": "M-4 Implementation & audit surface \u2014 status: ML-DSA-only has one scheme, one keyset format, one context per operation; a hybrid adds a second scheme's manifest schema, keyset, and verification paths (no such code exists at this pin)",
+      "status": "PASS"
+    },
+    {
+      "detail": "release-process.md:55-60: 'Post Fiat is one developer today, and all three keys are held by that one person.' A hybrid does not fix this; independent holders do.",
+      "id": "mig/M-5",
+      "name": "M-5 Key-holder separation (release) \u2014 status: FAILS today under every design: one person holds all three release keys",
+      "status": "PASS"
+    },
+    {
+      "detail": "Deployment record: crates/pft-token-contracts/deployments/pft-token-base-84532/deployment.json (test deployment record, Base Sepolia chain 84532). Independent of the signing design; the treasury is not governed on-chain.",
+      "id": "mig/M-6",
+      "name": "M-6 Key-holder separation (treasury) \u2014 status: 2 owners, threshold 2 (unanimous), Base Sepolia test deployment (SECONDARY)",
+      "status": "PASS"
+    },
+    {
+      "detail": "0 'compromis' hits in the release docs/code; rotation needs 2 trusted signers. A hybrid with the same rotation rule inherits the same gap.",
+      "id": "mig/M-7",
+      "name": "M-7 Compromise recovery (release keys) \u2014 status: None under any design at this pin",
+      "status": "PASS"
+    },
+    {
+      "detail": "docs/validators/emergency-key-rotation.md + cobalt_key_compromise_recovery.rs; runbook:307: 'No override authority exists.' Design-independent.",
+      "id": "mig/M-8",
+      "name": "M-8 Compromise recovery (validator keys) \u2014 status: Procedure + worked example exist, but no override authority; 2-of-6 compromised keys can block the quorum the recovery itself needs",
+      "status": "PASS"
+    },
+    {
+      "detail": "Sequence gate release_upgrade.rs:2330-2369; min_compatible_protocol_version carried at 5 sites, no comparison; runbook governance-bft-quorum-v1-activation.md:12-13 (one validator could declare quorum 1 before H). None of these depends on the signature scheme.",
+      "id": "mig/M-9",
+      "name": "M-9 Downgrade / rollback protection \u2014 status: Sequence gate enforced; protocol-version gate NOT enforced; pre-activation quorum-1 gap open",
+      "status": "PASS"
+    },
+    {
+      "detail": "Measured in the baseline-carry section. Scheme-independent.",
+      "id": "mig/M-10",
+      "name": "M-10 Veto / vote expressiveness \u2014 status: No: 0 tally, no accept:false, veto has no actor (75 occurrences, 0 casting paths)",
+      "status": "PASS"
+    },
+    {
+      "detail": "Measured in the baseline-carry and governance sections. Scheme-independent.",
+      "id": "mig/M-11",
+      "name": "M-11 Emergency authority \u2014 status: No halt; PQ freeze capped at 604,800 blocks / 7.0 days; 2 pauses + lane-cap zero + suspend",
+      "status": "PASS"
+    },
+    {
+      "detail": "verify mean=24313.9 us/verify",
+      "id": "mig/M-12",
+      "name": "M-12 Performance cost of verification \u2014 status: ML-DSA-65 verify mean 24313.9 us (measured this run, 200 runs); two sequential verifies ~=48.628 ms",
+      "status": "PASS"
+    },
+    {
+      "detail": "validator_receipt.rs:9, :217; docs/specs/validator-two-key-receipt-v1.md:3, :26.",
+      "id": "mig/M-13",
+      "name": "M-13 Legacy identity bridging \u2014 status: Only via the offline two-key receipt, which verifies a legacy Ed25519/secp256k1 old-master signature to bind a new ML-DSA-65 key; grants no admission",
+      "status": "PASS"
+    },
+    {
+      "detail": "1 'firmware' hit tree-wide (benchmark machine.txt:9); 0 files named *firmware*; 0 files named *hybrid*.",
+      "id": "mig/M-14",
+      "name": "M-14 Firmware signing \u2014 status: Vacuous: no firmware artifact and no firmware signing path exist at this pin (1 incidental mention)",
+      "status": "PASS"
+    },
+    {
+      "detail": "release-process.md:220-226: 'A pull request can be merged by its author without review.' Scheme-independent; a malicious merge can change any of the above.",
+      "id": "mig/M-15",
+      "name": "M-15 Branch / merge protection \u2014 status: No branch protection on main",
+      "status": "PASS"
+    }
+  ],
+  "checks": {
+    "failed": 0,
+    "failed_ids": [],
+    "passed": 112,
+    "skipped": 1,
+    "skipped_ids": [
+      "mig/M-3"
+    ],
+    "total": 113
+  },
+  "governance": {
+    "activation_height_kinds_count": 26,
+    "apply_span_start": 1604,
+    "binary_upgrade": {
+      "keyset_span": [
+        1053,
+        1113
+      ],
+      "manifest_verify_span": [
+        1115,
+        1116
+      ]
+    },
+    "drafters": {
+      "create_fastpay_recovery_governance_bootstrap": 637,
+      "create_fastswap_governance_bootstrap": 553,
+      "create_validator_registry_update": 961,
+      "create_vault_bridge_route_profile_governance": 808,
+      "ratify_governance": 26,
+      "ratify_solana_exit_decision": 177,
+      "ratify_validator_set": 1
+    },
+    "emergency": {
+      "lane_cap_zero": true,
+      "pause_kinds": [
+        "GOVERNANCE_KIND_ORCHARD_POOL_PAUSE",
+        "GOVERNANCE_KIND_ATOMIC_SWAP_PAUSE"
+      ],
+      "suspend_line": 1042
+    },
+    "key_holders": {
+      "onboarding_keys_line": 2488,
+      "release_keyset_install_line": 50,
+      "validator_key_record_line": 138
+    },
+    "lane_prefix_kinds": {
+      "committee_epoch_line": 50,
+      "release_cap_line": 48,
+      "threshold_span": [
+        207,
+        209
+      ]
+    },
+    "mutating_kinds": [
+      "GOVERNANCE_KIND_VALIDATOR_SET",
+      "GOVERNANCE_KIND_CRYPTO_POLICY",
+      "GOVERNANCE_KIND_BRIDGE_WITNESS_EPOCH",
+      "GOVERNANCE_KIND_AUTHORITY_MODE",
+      "GOVERNANCE_KIND_ORCHARD_POOL_PAUSE",
+      "GOVERNANCE_KIND_ATOMIC_SWAP_PAUSE"
+    ],
+    "nav_age_bound": {
+      "accessor_line": 2253,
+      "const_line": 214,
+      "handled": true
+    },
+    "non_height_kinds": [
+      "GOVERNANCE_KIND_ASSET_ORCHARD_PRICING_MAX_NAV_AGE_BLOCKS",
+      "GOVERNANCE_KIND_ATOMIC_SWAP_PAUSE",
+      "GOVERNANCE_KIND_AUTHORITY_MODE",
+      "GOVERNANCE_KIND_BRIDGE_WITNESS_EPOCH",
+      "GOVERNANCE_KIND_CRYPTO_POLICY",
+      "GOVERNANCE_KIND_ORCHARD_POOL_PAUSE",
+      "GOVERNANCE_KIND_VALIDATOR_SET"
+    ],
+    "old_releases": {
+      "backup_dir_line": 34,
+      "rollback_comment_line": 2020,
+      "rolled_back_exit_line": 87,
+      "sequence_test_line": 4243,
+      "signing_state_test_line": 3889,
+      "snapshot_fn_line": 1760
+    },
+    "rollout_span": [
+      1148,
+      1169
+    ],
+    "signing": {
+      "apply_amendment_line": 332,
+      "context": "GOVERNANCE_AUTHORIZATION_SIGNATURE_CONTEXT_V2",
+      "sign_fn_line": 210
+    },
+    "token_contracts": {
+      "constructor": true,
+      "fixed_supply": true,
+      "lock_release_only_line": 85,
+      "no_privileged_role": true
+    },
+    "treasury": {
+      "governance_hits_excl_tests": 0,
+      "governance_hits_incl_tests": 0,
+      "kind_name_matches": []
+    },
+    "treasury_safe_secondary": {
+      "guard": "zero (no guard)",
+      "modules": "none",
+      "owners": [
+        "0xC75Bf05Ce82d6f4b6139dd9446D6De5F5994a4CB",
+        "0x36b554946e43620Cc52CAe1b1A374fD808469A55"
+      ],
+      "safe": "0x7424F4F4A620d37CFB54A4558a1Ec7f60b71A0CB",
+      "source": "crates/pft-token-contracts/deployments/pft-token-base-84532/deployment.json (test deployment record, Base Sepolia chain 84532)",
+      "threshold": 2,
+      "token": "0x18fE4ca51A0cE042688D5A54917319d03B527D92"
+    },
+    "value_validation": {
+      "lifecycle_span": [
+        1992,
+        1999
+      ],
+      "registry_validation_span": [
+        2001,
+        2002
+      ],
+      "rules": {
+        "authority_mode_0_or_1": true,
+        "fastpay_recovery_schema_1": true,
+        "fastswap_bootstrap_schema_1": true,
+        "freeze_until_nonzero_exempt": true,
+        "lane_cap_zero_halts": true,
+        "other_kinds_nonzero": true,
+        "pq_rehearsal_nonzero_exempt": true
+      },
+      "span": [
+        1940,
+        1990
+      ]
+    }
+  },
+  "labels": {
+    "checks": "MEASURED: each check locates the exact code/doc line in the pinned source; a check passes only if the pattern is found as stated.",
+    "computed": "COMPUTED-FROM-PUBLISHED: arithmetic on the located formulas (quorum values, freeze days).",
+    "counts": "MEASURED: every count is counted from the code by this harness, not asserted from the research report.",
+    "secondary": "SECONDARY: a published fact recorded with its source, not re-measured from the pinned tree.",
+    "simulation": "SIMULATION: a simulation of documented logic; the node binary was not executed.",
+    "untestable": "UNTESTABLE: could not be verified from the available sources, with the reason stated."
+  },
+  "live_probes": {
+    "asset_digests": {
+      "SHA256SUMS": "2cd5f584962603ee67376805f1958e816b7e36aa67bfa18ce0886d3ed76404b1",
+      "release-keyset.json": "db8a71a1526f0ac234a209c622743418cb95e56e36e79a0cc197fe786cd99851",
+      "release-manifest.json": "8254d8efd1c245b2fda2608961fc9bbba1611c58529dba45adf578e0330534fa"
+    },
+    "binary": {
+      "elf_x86_64": true,
+      "sha256": "318a18b32195913e3b8ef477b4a30aa1043fe31ae6ad75bcf41224fb7c418e89",
+      "size": 78323408
+    },
+    "dilithium_available": true,
+    "manifest": {
+      "git_revision": "9f04bf2a22c7b0e74ce927d20c91e9d18def6c16",
+      "keyset_id": "postfiat-release-keyset-devnet2-v1",
+      "min_compatible_protocol_version": 1,
+      "protocol_version": 1,
+      "release_id": "v0.5.0-devnet2",
+      "release_sequence": 3,
+      "rollout": {
+        "activation_height": null,
+        "advance_warning_blocks": null,
+        "halt_if_missed": false,
+        "mode": "rolling"
+      },
+      "schema": "postfiat.release_manifest.v3",
+      "threshold": 2
+    },
+    "release": {
+      "assets": [
+        "SHA256SUMS",
+        "postfiat-cargo-sbom.cdx.json",
+        "postfiat-docker-profiles.tar",
+        "postfiat-node-linux-aarch64",
+        "postfiat-node-linux-x86_64",
+        "postfiat-units.tar",
+        "release-keyset.json",
+        "release-manifest.json"
+      ],
+      "published_at": "2026-11-28T19:36:29Z",
+      "tag": "v0.5.0-devnet2"
+    },
+    "signing_message_sha256": "610857e3428e7cf17fb75ac07aab9a0016f1cd5e8ea3fa0fbc355194a3a20da5",
+    "skipped": false,
+    "status": "completed",
+    "timing": {
+      "keygen_mean_us": 19515.7,
+      "keygen_runs": 20,
+      "sign_mean_us": 84723.8,
+      "sign_runs": 20,
+      "two_sequential_verifies_ms": 48.628,
+      "verify_mean_us": 24313.9,
+      "verify_runs": 200
+    },
+    "validity_window": {
+      "covers_verification_time": true,
+      "from": 1795894357,
+      "until": 1803670357
+    },
+    "verified_signers": [
+      "independent-builder-2",
+      "release-lead-1"
+    ]
+  },
+  "migration_criteria": {
+    "M-1": {
+      "criterion": "Release-path algorithm reality",
+      "evidence": "0 Ed25519 in the 3 release-path files; no ed25519 dependency; keyset rules enforce ML-DSA-65 (release_upgrade.rs:1053-1110).",
+      "status": "ML-DSA-65-only established; hybrid and Ed25519-only not built"
+    },
+    "M-10": {
+      "criterion": "Veto / vote expressiveness",
+      "evidence": "Measured in the baseline-carry section. Scheme-independent.",
+      "status": "No: 0 tally, no accept:false, veto has no actor (75 occurrences, 0 casting paths)"
+    },
+    "M-11": {
+      "criterion": "Emergency authority",
+      "evidence": "Measured in the baseline-carry and governance sections. Scheme-independent.",
+      "status": "No halt; PQ freeze capped at 604,800 blocks / 7.0 days; 2 pauses + lane-cap zero + suspend"
+    },
+    "M-12": {
+      "criterion": "Performance cost of verification",
+      "evidence": "Re-measured by the live probes in this run; not copied from any earlier figure. Verification cost is not the binding constraint: the findings that matter are ceremonial (M-5, M-7), not computational.",
+      "status": "ML-DSA-65 verify mean 24313.9 us (measured this run, 200 runs); two sequential verifies ~=48.628 ms"
+    },
+    "M-13": {
+      "criterion": "Legacy identity bridging",
+      "evidence": "validator_receipt.rs:9, :217; docs/specs/validator-two-key-receipt-v1.md:3, :26.",
+      "status": "Only via the offline two-key receipt, which verifies a legacy Ed25519/secp256k1 old-master signature to bind a new ML-DSA-65 key; grants no admission"
+    },
+    "M-14": {
+      "criterion": "Firmware signing",
+      "evidence": "1 'firmware' hit tree-wide (benchmark machine.txt:9); 0 files named *firmware*; 0 files named *hybrid*.",
+      "status": "Vacuous: no firmware artifact and no firmware signing path exist at this pin (1 incidental mention)"
+    },
+    "M-15": {
+      "criterion": "Branch / merge protection",
+      "evidence": "release-process.md:220-226: 'A pull request can be merged by its author without review.' Scheme-independent; a malicious merge can change any of the above.",
+      "status": "No branch protection on main"
+    },
+    "M-2": {
+      "criterion": "Governance authorization algorithm",
+      "evidence": "sign_governance_amendment_authorization (governance.rs:210, context V2); crypto provider refuses Ed25519 as a scheme (signature/tests.rs:83, :152).",
+      "status": "ML-DSA-65-only"
+    },
+    "M-3": {
+      "criterion": "Quantum resistance of the signature layer",
+      "evidence": "Standards fact, not in the pinned tree. SECONDARY source: release-signing pack M-20 (verified live 2026-12-07).",
+      "status": "UNTESTABLE from pinned source; SECONDARY: ML-DSA-65 is FIPS 204, Ed25519 is classical"
+    },
+    "M-4": {
+      "criterion": "Implementation & audit surface",
+      "evidence": "One algorithm constant (ML-DSA-65), one manifest schema (postfiat.release_manifest.v3), one keyset schema (postfiat.release_keyset.v1).",
+      "status": "ML-DSA-only has one scheme, one keyset format, one context per operation; a hybrid adds a second scheme's manifest schema, keyset, and verification paths (no such code exists at this pin)"
+    },
+    "M-5": {
+      "criterion": "Key-holder separation (release)",
+      "evidence": "release-process.md:55-60: 'Post Fiat is one developer today, and all three keys are held by that one person.' A hybrid does not fix this; independent holders do.",
+      "status": "FAILS today under every design: one person holds all three release keys"
+    },
+    "M-6": {
+      "criterion": "Key-holder separation (treasury)",
+      "evidence": "Deployment record: crates/pft-token-contracts/deployments/pft-token-base-84532/deployment.json (test deployment record, Base Sepolia chain 84532). Independent of the signing design; the treasury is not governed on-chain.",
+      "status": "2 owners, threshold 2 (unanimous), Base Sepolia test deployment (SECONDARY)"
+    },
+    "M-7": {
+      "criterion": "Compromise recovery (release keys)",
+      "evidence": "0 'compromis' hits in the release docs/code; rotation needs 2 trusted signers. A hybrid with the same rotation rule inherits the same gap.",
+      "status": "None under any design at this pin"
+    },
+    "M-8": {
+      "criterion": "Compromise recovery (validator keys)",
+      "evidence": "docs/validators/emergency-key-rotation.md + cobalt_key_compromise_recovery.rs; runbook:307: 'No override authority exists.' Design-independent.",
+      "status": "Procedure + worked example exist, but no override authority; 2-of-6 compromised keys can block the quorum the recovery itself needs"
+    },
+    "M-9": {
+      "criterion": "Downgrade / rollback protection",
+      "evidence": "Sequence gate release_upgrade.rs:2330-2369; min_compatible_protocol_version carried at 5 sites, no comparison; runbook governance-bft-quorum-v1-activation.md:12-13 (one validator could declare quorum 1 before H). None of these depends on the signature scheme.",
+      "status": "Sequence gate enforced; protocol-version gate NOT enforced; pre-activation quorum-1 gap open"
+    }
+  },
+  "pin": {
+    "api": {
+      "date": "2026-12-06T01:50:00Z",
+      "sha": "3e0eeaffd1edcbb87d14749c0d1d11904a9c031c",
+      "subject_matches": true
+    },
+    "api_verified": true,
+    "commit": "3e0eeaffd1edcbb87d14749c0d1d11904a9c031c",
+    "commit_short": "3e0eeaff",
+    "date": "2026-12-06T01:50:00Z",
+    "fix_ancestor_basis": "git merge-base --is-ancestor, exit 0, 4 Dec 2026 (SECONDARY: established once, not re-measured per run). The per-run pin/head and fix489 content checks confirm the fix's content is present in the pin, not ancestry.",
+    "fix_ancestor_status": "established-once",
+    "fix_commit": "39fcd37942feb67b1881e8b524eea66f8c8d3c9d",
+    "fix_subject": "fix(governance): replay GovernanceState for all amendment supersession and rollback checks (#489)",
+    "head_verified": true,
+    "ls_remote_head": "3e0eeaffd1edcbb87d14749c0d1d11904a9c031c",
+    "repo": "postfiatorg/postfiatl1v2",
+    "repo_url": "https://github.com/postfiatorg/postfiatl1v2",
+    "subject": "CI: cancel a pull request's superseded runs when a newer commit is pushed (#557)"
+  },
+  "run": {
+    "failed_ids": [],
+    "required_live_missing": [],
+    "verdict": "pass"
+  },
+  "signing": {
+    "algorithm_const_line": 25,
+    "auto_detect_hits": 2,
+    "auto_rotation": {
+      "auto_rotat": 0,
+      "automatic key rotation": 0,
+      "automatic rotation": 0,
+      "compromise detection": 0,
+      "detect_compromise": 0
+    },
+    "compromise": {
+      "rehearsal_outside_repo": true,
+      "release_compromis_hits": 0,
+      "validator_example": true,
+      "validator_procedure": true
+    },
+    "ed25519_cargo_toml_hits": 0,
+    "ed25519_release_path": {
+      "crates/crypto_provider/src/signature.rs": 0,
+      "crates/node/src/release_upgrade.rs": 0,
+      "scripts/verify-release": 0
+    },
+    "ed25519_tree_lines": 639,
+    "firmware_hits": [
+      [
+        "benchmarks/state-engine/pfchk3-quiet-9950x/machine.txt",
+        9,
+        "Storage: WD_BLACK SN850X 2000GB, firmware 620361WD, write back, FUA 1"
+      ]
+    ],
+    "firmware_named_files": [],
+    "halt_if_missed_files": {
+      "crates/node/src/main_parts/cli_dispatch_parts/group_05.rs": [
+        3478,
+        3484
+      ],
+      "crates/node/src/release_upgrade.rs": [
+        119,
+        211,
+        273,
+        1150,
+        1152,
+        1160,
+        1163,
+        1304,
+        2121,
+        2373,
+        3206,
+        3207,
+        3466,
+        4331,
+        4728
+      ],
+      "crates/node/src/validator_top.rs": [
+        1639
+      ]
+    },
+    "hybrid_named_files": [],
+    "key_lifecycle": {
+      "key_create_line": 3394,
+      "revocation_hits": 0,
+      "rotation_context_line": 48,
+      "rotation_sign_line": 733,
+      "rotation_signing_bytes_line": 725,
+      "rotation_verify_line": 755
+    },
+    "keyset_span": [
+      1053,
+      1113
+    ],
+    "manifest_context_line": 25,
+    "min_compatible_lines": [
+      192,
+      932,
+      988,
+      3637,
+      4656
+    ],
+    "receipt_lines": {
+      "import": 9,
+      "parse": 217,
+      "verify": 218
+    },
+    "refused_test_lines": [
+      83,
+      152
+    ],
+    "sequence_gate": {
+      "comment_line": 2330,
+      "conflict_line": 2358,
+      "downgrade_line": 2345,
+      "up_to_date_line": 2365
+    },
+    "supported_schemes": [
+      "ML-DSA-65",
+      "ML-DSA-87",
+      "SLH-DSA-SHA2-256s",
+      "SLH-DSA-SHAKE-256s"
+    ],
+    "verify_release_ml_dsa_lines": [
+      14,
+      43,
+      71
+    ]
+  },
+  "simulations": {
+    "note": "SIMULATION of documented logic in release_upgrade.rs:2330-2369; the node binary was not executed. S5 models the sequence gate plus the absent protocol-version comparison.",
+    "outcomes": {
+      "sim/S1-lower-refused": true,
+      "sim/S2-equal-different-refused": true,
+      "sim/S3-equal-same-up-to-date": true,
+      "sim/S4-higher-accepted": true,
+      "sim/S5-protocol-lowering-not-stopped": true
+    }
+  }
+}
