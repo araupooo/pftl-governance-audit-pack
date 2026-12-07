@@ -127,7 +127,8 @@ CHECK search/no-deposit PASS — no minimum-deposit, spam-resistance, or rate-li
 RESULT: all 63 checks PASSED (0 skipped)
 
 --- 3. regenerate deterministic manifests (snapshot transcripts pending) ---
-wrote SHA256SUMS (21 files)
+wrote SHA256SUMS (40 files)
+c1b98a15d5097be81b9a9581cc1b2d8540926db707f34ea72cb45c3bea61401b  ./.github/workflows/pq-verify.yml
 ffbb65410fb2276b17b6704aced8db3b4d6e6a55319be74d989ac6ed0fe28a2c  ./.github/workflows/reproduce.yml
 b4788ee602835ac0bd02fa350410bfa7bb57bbce4daa57508684544d0512c419  ./.gitignore
 3a0466231bb75ead58c2dd5b73b79971c53c6f49a2dbeaaa87ce67e5c1596676  ./CITATIONS.md
@@ -140,6 +141,24 @@ cad9609f746be7283b9738e74791d5652d5d0251260c0045b7bf50e1746ec291  ./outputs/inve
 17aec2a3ff6ec16b9ad78472248f21c8ccadaec13b10d8e7fb5fad56f9972a6f  ./outputs/provenance.json
 48ead476b2a82a909a9dde617b773e3de4701b560db4ab9086e733901e7622b4  ./outputs/results.json
 9d797b960a34c926169feb412c03050802e01120b792dc85215ee7034fdc0575  ./outputs/selftest.log
+82f0dd80d7786ea3dbe910b809c3d6431f1455f49bc37587736753deb1571df9  ./pq-extension/README.md
+488d3ebe33b4961a6979aa46fe9d7bfdc54e04765e3e0790251672115e2a2cc6  ./pq-extension/baseline-README-addition.md
+33d53a4dacfb06448925d1d37d999f9bf65b71901812129359ad1aa6335d7f3e  ./pq-extension/baseline-index-addition.html
+a50451eff3aafff4cf1bbda72bf3a9d9698025511cb34fb61c7c1cbf0fa121d8  ./pq-extension/harness/parameters.py
+dcbaa5773a8d5019728dda7391c20de0ad2b1df5e6ca8480578420c09300218d  ./pq-extension/harness/run_audit.py
+eb7eec93173bd7e86cfce2b4f731644311acdc76a4f904fb0edf859b9630152a  ./pq-extension/index.html
+f9d06b520cecaaabe3f3d129c80b698fdc8fd2689647a22e5e606e20eb481ca7  ./pq-extension/index.md
+5de9dbb794959bb3112ba39d2546316b9f1b51db079f93c12ea40ab9889528ad  ./pq-extension/memo.md
+908176996a7164cc725fdc18dcd328eb7b6aca18f2358bb146add0ab8f11c0a6  ./pq-extension/outputs/digests.sha256
+2cd5f584962603ee67376805f1958e816b7e36aa67bfa18ce0886d3ed76404b1  ./pq-extension/outputs/raw/SHA256SUMS
+a481ec2c48c84c38bcbc09affd054ff17a69e055cf7634e5b77d56bcba25dda5  ./pq-extension/outputs/raw/commit-api.json
+dbdcfef2aa711fcf2107ad91183e3169e375aaa2a2b77855f756566488a572bb  ./pq-extension/outputs/raw/pinned-head-ls-remote.txt
+92596a215488bdca8c4fffc4b3fc47ea7534038979a4c2d4c4c37b3f20eaff78  ./pq-extension/outputs/raw/release-api.json
+db8a71a1526f0ac234a209c622743418cb95e56e36e79a0cc197fe786cd99851  ./pq-extension/outputs/raw/release-keyset.json
+8254d8efd1c245b2fda2608961fc9bbba1611c58529dba45adf578e0330534fa  ./pq-extension/outputs/raw/release-manifest.json
+2eb2b04558e75fbcbc76381e6a13b30c96c1cef34f8737f40803f16156aa71e1  ./pq-extension/outputs/results.json
+c4a47ba14008d8b32116acb27175e5404f1c9920628c9a7593f146bd6fbca7a1  ./pq-extension/outputs/results.txt
+a523eaf91c5a2f7ae998541731da799ddaa027934e4410ac153bd8c6be65c4d6  ./pq-extension/outputs/run.log
 4690b2525ea08266e0c6f901b151cd87ca684b747385c22fb4116e255ecb9acf  ./research/research-report.md
 634dee6f1c1ddb86182adb5569a9b7ff43f49f657d2feefccb20da91dd3ae43c  ./scripts/check_claims.py
 6085c9a7a136cd986c26c2f2fe34c33b19a47258c7e94289d9e6df00671f38ed  ./scripts/check_narrative.py
@@ -156,17 +175,18 @@ cad9609f746be7283b9738e74791d5652d5d0251260c0045b7bf50e1746ec291  inventory.txt
 9d797b960a34c926169feb412c03050802e01120b792dc85215ee7034fdc0575  selftest.log
 def1482f68195acef41424ee8dafc0e9439171aba9af561bf9506d9231b786fc  audit.log
 wrote outputs/SNAPSHOT-SHA256SUMS (7 files)
-66164a5bb2f83fb2b1d16279f56e75f9cb23fa312ded8c2faa99517dd7790c03  README.md
 83727ac2f4a44ccfe60fbd347e345f1a1304f55994d495b1552e3a4024242d14  reports/remediation-guide.md
 89c6c7a64ca162da745e33792d465640bf4ccfd3bb32588be3ce719ccd9945a6  reports/gap-analysis.md
 aa97669cfc28ec6f48a48e4495999c59ebeacf9cfadf6cac26576df4a67961cc  reports/inventory.md
+c22a1ee53cb6e2ee5a6dac7ca38a11353f1ed5c140f3ae07d0c4e0247d68f19c  index.html
 c7a88cb174e2680ec7296f39a781278eefa684ee630bd18052cc22d7bbf3de1a  reports/claim-index.md
-e452afb4f20e66ef4b933864806a2ea51f3e3146e2a0d8e3d9ab7a1c91102bbd  index.html
+cc73741723571636a0abef641a9788fe8dd4652afdd35a22244bc69b71b0bfef  README.md
 f0ded053ba50bcb9fe71136a42562170372feffdb8529898ffe5540d33ecf4a5  reports/failure-modes.md
 wrote MANIFESTS.md
 
 --- 4. verify digests (root + per-outputs; snapshot skipped mid-run) ---
 --- root manifest ---
+./.github/workflows/pq-verify.yml: OK
 ./.github/workflows/reproduce.yml: OK
 ./.gitignore: OK
 ./CITATIONS.md: OK
@@ -179,6 +199,24 @@ wrote MANIFESTS.md
 ./outputs/provenance.json: OK
 ./outputs/results.json: OK
 ./outputs/selftest.log: OK
+./pq-extension/README.md: OK
+./pq-extension/baseline-README-addition.md: OK
+./pq-extension/baseline-index-addition.html: OK
+./pq-extension/harness/parameters.py: OK
+./pq-extension/harness/run_audit.py: OK
+./pq-extension/index.html: OK
+./pq-extension/index.md: OK
+./pq-extension/memo.md: OK
+./pq-extension/outputs/digests.sha256: OK
+./pq-extension/outputs/raw/SHA256SUMS: OK
+./pq-extension/outputs/raw/commit-api.json: OK
+./pq-extension/outputs/raw/pinned-head-ls-remote.txt: OK
+./pq-extension/outputs/raw/release-api.json: OK
+./pq-extension/outputs/raw/release-keyset.json: OK
+./pq-extension/outputs/raw/release-manifest.json: OK
+./pq-extension/outputs/results.json: OK
+./pq-extension/outputs/results.txt: OK
+./pq-extension/outputs/run.log: OK
 ./research/research-report.md: OK
 ./scripts/check_claims.py: OK
 ./scripts/check_narrative.py: OK
