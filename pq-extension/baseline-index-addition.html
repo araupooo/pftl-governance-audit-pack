@@ -1,0 +1,11 @@
+<!-- Insert after the introductory paragraph (before <h2>Findings</h2>). -->
+<p><strong>Post-quantum extension:</strong> the baseline inventory
+above has been re-verified at the new pin postfiatl1v2 @
+<code>3e0eeaff</code> and extended with post-quantum control checks —
+see <a href="pq-extension/index.html">pq-extension/index.html</a>.
+Principal finding: release signing and governance authorizations are
+ML-DSA-65-only (no hybrid design, no firmware signing exists in the
+pinned source), so the strongest supported design is ML-DSA-only,
+hardened; the protocol-version downgrade gap is still open, both
+compromise procedures break at the quorum they need, and all three
+release keys are held by one person.</p>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PFTL Post-Quantum Governance Audit — Extension Results</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.5em; }
+table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid #ccc; padding: 0.3em 0.6em; text-align: right; }
+td:first-child, th:first-child { text-align: left; }
+.warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.6em 1em; }
+code { background: #f2f2f2; padding: 0 0.3em; }
+pre { background: #f2f2f2; padding: 0.8em; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>PFTL Post-Quantum Governance Audit — Extension Results</h1>
+<p>One consolidated post-quantum governance audit of postfiatl1v2,
+extending the baseline governance audit pack: validator-set changes,
+parameter updates, upgrade authorization, treasury and key-holder
+controls, emergency/rollback authority, hybrid Ed25519 + ML-DSA-65
+firmware and release signing, plus the key lifecycle, compromise
+response, rollback protection, and downgrade attacks.
+<strong>Every control below is located in the pinned source
+(postfiatl1v2 @ 3e0eeaff) by a reproducible, deterministic
+harness, or is labelled SECONDARY (a published fact recorded with
+its source), SIMULATION (documented logic modelled, no binary
+executed), or UNTESTABLE (could not be verified, reason
+stated).</strong> 113 harness checks: 112 passed, 0 failed,
+1 UNTESTABLE.</p>
+
+<h2>Pinned source</h2>
+<ul>
+<li>Repository: <code>postfiatorg/postfiatl1v2</code></li>
+<li>Commit: <code>3e0eeaffd1edcbb87d14749c0d1d11904a9c031c</code></li>
+<li>Subject: "CI: cancel a pull request's superseded runs when a newer
+commit is pushed (#557)"</li>
+<li>Date: 2026-12-06T01:50:00Z</li>
+<li>The #489 fix commit <code>39fcd379</code> is an ancestor of the pin.</li>
+</ul>
+
+<div class="warn"><strong>Principal recommendation: adopt ML-DSA-only,
+hardened — do not claim a "hybrid Ed25519 + ML-DSA-65"
+design: no such design exists in the pinned source.</strong>
+A hybrid is a design change to be specified, implemented, and tested
+before it can be claimed. Release signing is ML-DSA-65-only end to
+end and governance authorizations are ML-DSA-65-only; there is no
+firmware artifact and no firmware signing path. Harden the documented
+design instead: independent release-key holders, HSM custody, a
+written 2-of-3 compromise procedure, an enforced
+minimum-compatibility comparison plus a protocol-version
+non-regression policy, branch protection on <code>main</code>, and
+set the BFT-quorum activation height and upgrade every node past it
+before any live amendment. Every criterion that currently fails fails
+identically under a hybrid, while a hybrid adds a second scheme's
+surface without fixing any of them.</div>
+
+<h2>Reproduce</h2>
+<pre>set -o pipefail
+git clone https://github.com/postfiatorg/postfiatl1v2.git
+cd postfiatl1v2
+git checkout 3e0eeaffd1edcbb87d14749c0d1d11904a9c031c
+cd /path/to/pq-extension
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install "dilithium-py==1.5.1"
+mkdir -p outputs-fresh/raw
+git ls-remote https://github.com/postfiatorg/postfiatl1v2.git HEAD &gt; outputs-fresh/raw/pinned-head-ls-remote.txt
+.venv/bin/python harness/run_audit.py --require-live \
+  --source-dir /path/to/postfiatl1v2 --out-dir outputs-fresh 2&gt;&amp;1 | tee outputs-fresh/run.log
+harness_exit=${PIPESTATUS[0]}
+(cd outputs-fresh &amp;&amp; sha256sum run.log &gt;&gt; digests.sha256 &amp;&amp; sha256sum -c digests.sha256)
+echo "harness exit=$harness_exit"</pre>
+<p>Use a fresh output directory so no stale file from an earlier run
+can survive alongside the new one. The harness reads the pinned
+checkout as text only; it never runs any code from the checkout and
+never invokes git inside it. <code>--skip-live</code> skips the
+network probes and records them UNTESTABLE;
+<code>--require-live</code> fails the run if any designated live/pin
+check is UNTESTABLE (CI uses it). The committed
+<code>outputs/raw/pinned-head-ls-remote.txt</code> is a frozen capture
+from the reference run — do not re-capture it when reproducing the
+committed bundle. Exit 0 only if no check fails. NOTE: the published
+manifest's validity window ends 2027-02-26T19:32:37Z, so a run after
+that date fails <code>live/validity-window</code> — the recorded
+manifest has expired, not the pack; the committed results are the
+historical evidence as of the run date.</p>
+<code>--skip-live</code> skips the network probes and records them
+UNTESTABLE. Exit 0 only if no check fails. The live probes need
+<code>dilithium-py</code> (the venv step above); the source checks are
+stdlib-only. CI: <code>.github/workflows/pq-verify.yml</code> runs the
+same harness on a clean <code>ubuntu-24.04</code> runner (the workflow
+belongs at the repository root, not under <code>pq-extension/</code>).
+The first CI run link will be added here after the first run.</p>
+
+<h2>Results by control</h2>
+<table>
+<tr><th>Control</th><th>Verdict</th><th>Counts / evidence</th></tr>
+<tr><td>Pin</td><td>PASS</td><td>HEAD = pin; ls-remote HEAD agrees; API check PASS (fresh fetch; rate-limited in the reference run)</td></tr>
+<tr><td>Consensus quorum</td><td>PASS</td><td>q(n) = floor(2n/3)+1, f(n) = floor((n-1)/3); q(6)=5, f=1; q(7)=5, q(10)=7</td></tr>
+<tr><td>Validator registry</td><td>PASS</td><td>ops admit/remove/suspend/reactivate/rotate_key at core_types.rs:1040-1044</td></tr>
+<tr><td>Amendment kinds</td><td>PASS</td><td>40 consts (was 39); 33 handled (was 32); 7 no arm; table 34 rows (17 EW / 13 LW / 3 LWB / 1 LWPF)</td></tr>
+<tr><td>Earliest-wins / one-way</td><td>PASS (mismatch recorded)</td><td>earliest-wins 8 doc / 17 table / 11 commit message; one-way 5 const docs / 9 accessor docs / 4 commit message</td></tr>
+<tr><td>Vote / veto</td><td>PASS (gap)</td><td>0 tally; accept:true only, no accept:false; veto 75 occurrences (was 72), 0 unclassified, no casting path</td></tr>
+<tr><td>Chain-wide halt</td><td>PASS (absent)</td><td>0 hits for chain_halt / halt_chain / emergency_stop / emergency-stop</td></tr>
+<tr><td>PQ exit freeze</td><td>PASS</td><td>cap 604,800 blocks = 7.0 days at 1 s blocks; quorum floor(5n/6)+1 capped at n: n=6 → 6, n=7 → 6; enforcement receipts :1427, :1437</td></tr>
+<tr><td>Activation heights</td><td>PASS</td><td>after-block rule at 15 sites (was 14; new: sound-circuits :2848)</td></tr>
+<tr><td>#489 fix</td><td>PASS</td><td>5 replay call sites; duplicated shortcut list absent (0 hits)</td></tr>
+<tr><td>Lifecycle / authority</td><td>PASS</td><td>rejections hold (:2569, :2861/:2863, :2867/:2869, :2876/:2878); FOUNDATION=0 / COBALT_RATIFIED=1; transition :340; verify_governance :2980</td></tr>
+<tr><td>Parameter updates</td><td>PASS</td><td>6 kinds update scalar/flag state on apply (every amendment also appends to history); 26 of 33 handled kinds are activation heights; 1 non-height tunable numeric bound (NAV-age bound); lane prefixes gated by floor(2n/3)+1</td></tr>
+<tr><td>Upgrade authorization</td><td>PASS</td><td>any validator drafts; ML-DSA-65 V2-context signing (governance.rs:210); direct mutation disabled (:332)</td></tr>
+<tr><td>Binary upgrades</td><td>PASS</td><td>2-of-3 ML-DSA-65 release signatures; CI builds and signs nothing; rolling or activation_height rollout; rollback exit 5</td></tr>
+<tr><td>Treasury</td><td>PASS (gap)</td><td>0 'treasury' hits in L1 governance code; no treasury kind; real treasury is a 2-of-2 Safe on Base Sepolia (test deployment, holding the whole supply), outside on-chain governance</td></tr>
+<tr><td>Key holders</td><td>PASS (gap)</td><td>validator keys ML-DSA-65, locally generated; release keys: 3 roles, 2-of-3, all held by one person; keyset at /etc/postfiat/release-keyset.json, mode 0644</td></tr>
+<tr><td>Emergency authority</td><td>PASS (gap)</td><td>2 subsystem pauses, lane-cap zero, registry suspend; no halt; permanent quorum loss ends in a successor testnet</td></tr>
+<tr><td>Release signing algorithm</td><td>PASS</td><td>ML-DSA-65-only: 0 Ed25519 hits in the 3 release-path files; no ed25519 dependency; provider refuses Ed25519 as a scheme</td></tr>
+<tr><td>Firmware signing</td><td>PASS (vacuous)</td><td>1 'firmware' hit tree-wide (a benchmark machine's disk firmware version); 0 files named *firmware*, 0 named *hybrid*</td></tr>
+<tr><td>Ed25519 in the tree</td><td>PASS</td><td>639 matching lines tree-wide, none in any governance or release-signing path; only governance-adjacent use is the offline two-key receipt (grants no admission)</td></tr>
+<tr><td>Sequence gate</td><td>PASS</td><td>lower refused (release_downgrade, exit 3); equal+different refused (conflict); equal+same up_to_date; simulations S1–S4 agree</td></tr>
+<tr><td>Protocol-version gate</td><td>PASS (gap)</td><td>min_compatible_protocol_version carried at 5 sites, never enforced; simulation S5: seq-4 / protocol-0 candidate accepted</td></tr>
+<tr><td>halt_if_missed</td><td>PASS (gap)</td><td>no runtime enforcement site; only manifest validation/reporting, manifest creation, and one test fixture</td></tr>
+<tr><td>Key lifecycle</td><td>PASS (gap)</td><td>generation well-formed (0600, never printed/overwritten); rotation needs 2 signers of the current keyset; no revocation list, no expiry retirement, no per-key disable</td></tr>
+<tr><td>Compromise response</td><td>PASS (gap)</td><td>validator procedure + worked example exist, but no override authority and 2-of-6 compromised keys block the quorum recovery needs; no release-key procedure exists (0 hits)</td></tr>
+<tr><td>Branch protection</td><td>PASS (gap)</td><td>no branch protection on main: a PR can be merged by its author without review</td></tr>
+<tr><td>Automatic detection</td><td>PASS (absent)</td><td>0 hits for every automation pattern; the 2 'auto-detect' hits are a CLI test comment</td></tr>
+<tr><td>Live probes (v0.5.0-devnet2)</td><td>PASS</td><td>manifest verifies (2 signatures, threshold met); binary matches manifest + SHA256SUMS; all 6 negative cases rejected; release-meta API fetch OK</td></tr>
+<tr><td>Migration criteria M-1…M-15</td><td>PASS</td><td>M-1/M-2 ML-DSA-only; M-3 UNTESTABLE (SECONDARY: FIPS 204); M-5 FAILS under every design; M-7 none; M-9 protocol gate unenforced; M-15 no branch protection</td></tr>
+</table>
+
+<h2>Key measurements</h2>
+<ul>
+<li>113 harness checks: 112 passed, 0 failed, 1 UNTESTABLE
+(<code>mig/M-3</code> only).</li>
+<li>ML-DSA-65 verify mean <strong>24,313.9 µs</strong> over 200 runs
+(freshly measured this run, not copied from any earlier figure);
+keygen mean 19,515.7 µs, sign mean 84,723.8 µs (20 runs each);
+two sequential verifications ≈ 48.63 ms (an estimate, not an
+observed quorum operation).</li>
+<li>Published manifest <code>v0.5.0-devnet2</code>: schema v3, sequence
+3, git revision <code>9f04bf2a…</code> (older than the pinned HEAD),
+protocol 1, min-compatible 1; exactly 2 signatures, both verify;
+threshold 2 met.</li>
+<li>Published x86_64 binary: 78,323,408 bytes, SHA-256
+<code>318a18b32195913e3b8ef477b4a30aa1043fe31ae6ad75bcf41224fb7c418e89</code>,
+matching the manifest and SHA256SUMS.</li>
+<li>Headline counts vs the baseline pin (ee0d559): kind constants
+39 → 40, handled kinds 32 → 33, replay-test table 33 → 34 rows,
+earliest-wins table 16 → 17, veto 72 → 75, after-block rule sites
+14 → 15. The earliest-wins count mismatch persists (doc 8 / table
+17 / commit message 11) and the one-way count mismatch persists
+(const docs 5 / accessor docs 9 / commit message 4).</li>
+<li>Both compromise procedures break at the quorum they need:
+validator recovery needs the pre-change quorum and has no override
+authority (2-of-6 compromised keys block it); release-key rotation
+needs 2 trusted signers and has no documented procedure at all.</li>
+</ul>
+
+<h2>Contents</h2>
+<ul>
+<li><code>README.md</code> — what this extension is, the pinned source,
+how to reproduce, the principal finding.</li>
+<li><code>harness/</code> — <code>parameters.py</code> (expected values
+and the source inventory), <code>run_audit.py</code> (the 113-check
+harness).</li>
+<li><code>outputs/</code> — <code>results.json</code>,
+<code>results.txt</code>, <code>run.log</code> (unedited),
+<code>digests.sha256</code> (full 64-character SHA-256 values),
+<code>raw/</code> (published manifest, keyset, SHA256SUMS, pin
+records). The 78 MB node binary is not committed; only its hash is
+recorded.</li>
+<li><code>memo.md</code> — findings memo with severity ratings,
+trade-offs and counterclaims, migration criteria M-1…M-15, and the
+untestable gaps.</li>
+<li><code>index.md</code> — claim-to-evidence index: 54 claims (Q-01…
+Q-54) with machine-checked output pointers.</li>
+<li><code>.github/workflows/pq-verify.yml</code> — CI workflow (belongs
+at the repository root at push time).</li>
+</ul>
+
+<h2>Raw outputs (direct links)</h2>
+<ul>
+<li>Run log: <a href="https://github.com/araupooo/pftl-governance-audit-pack/blob/main/pq-extension/outputs/run.log">pq-extension/outputs/run.log</a></li>
+<li>Results (JSON): <a href="https://github.com/araupooo/pftl-governance-audit-pack/blob/main/pq-extension/outputs/results.json">pq-extension/outputs/results.json</a></li>
+<li>Results (text): <a href="https://github.com/araupooo/pftl-governance-audit-pack/blob/main/pq-extension/outputs/results.txt">pq-extension/outputs/results.txt</a></li>
+<li>Digests: <a href="https://github.com/araupooo/pftl-governance-audit-pack/blob/main/pq-extension/outputs/digests.sha256">pq-extension/outputs/digests.sha256</a></li>
+<li>Findings memo: <a href="https://github.com/araupooo/pftl-governance-audit-pack/blob/main/pq-extension/memo.md">pq-extension/memo.md</a></li>
+<li>Claim-to-evidence index: <a href="https://github.com/araupooo/pftl-governance-audit-pack/blob/main/pq-extension/index.md">pq-extension/index.md</a></li>
+<li>Harness: <a href="https://github.com/araupooo/pftl-governance-audit-pack/blob/main/pq-extension/harness/run_audit.py">pq-extension/harness/run_audit.py</a></li>
+</ul>
+
+<h2>Related packs</h2>
+<ul>
+<li>Baseline governance audit pack:
+<a href="https://github.com/araupooo/pftl-governance-audit-pack">https://github.com/araupooo/pftl-governance-audit-pack</a>
+(HEAD <code>664e89bc9a1653137f6aceb32d972928aa565084</code>; pinned
+source postfiatl1v2 @ ee0d559, 63 checks, 47 claims).</li>
+<li>Release-signing evidence pack:
+<a href="https://github.com/araupooo/pftl-release-signing-evidence-pack">https://github.com/araupooo/pftl-release-signing-evidence-pack</a>
+(HEAD <code>09864ffdfa1d13f0d040d89bcd8ecae8b84bbd7a</code>; same pin
+3e0eeaff; its findings are reused here and re-verified where this
+harness re-measures them).</li>
+</ul>
+</body>
+</html>
