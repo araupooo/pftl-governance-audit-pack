@@ -1,0 +1,111 @@
+name: pq-verify
+
+# Fresh-clone reproduction of the post-quantum governance-audit
+# extension: clone the pack, clone the pinned postfiatl1v2 source
+# outside the pack, run the extension harness, and upload the
+# unedited outputs as an artifact.
+#
+# NOTE ON PLACEMENT: GitHub only runs workflows from the
+# repository-root .github/workflows/ directory. This file is staged
+# under pq-extension/.github/workflows/ to mirror the extension
+# layout; at push time it belongs at the repo root
+# (.github/workflows/pq-verify.yml), alongside reproduce.yml.
+# The steps below assume the workflow runs from the repository
+# root, with the extension at pq-extension/.
+#
+# The pinned source (postfiatl1v2 @ 3e0eeaff) is cloned OUTSIDE the
+# pack (to $GITHUB_WORKSPACE/../postfiatl1v2) and passed via
+# --source-dir. The harness reads the checkout as text and never
+# runs git; it verifies the pin by reading .git/HEAD, re-fetching
+# the GitHub API commit record, and reading the ls-remote HEAD
+# file written here before the run.
+#
+# The harness outputs are NOT byte-compared against committed
+# outputs in this workflow: the live probes re-measure ML-DSA-65
+# timing on every run, so results.json legitimately varies between
+# runs. The fail-closed gate is the harness exit code (0 only if
+# every positive check passed and every negative case failed as
+# expected), plus the uploaded unedited run.log. --require-live makes
+# the gate fail closed on missing network coverage: if any designated
+# live/pin check is UNTESTABLE, the run fails instead of passing with
+# gaps. The ls-remote file is a frozen provenance capture for the
+# committed run; CI re-captures it fresh, and the harness records a
+# drifted remote HEAD as UNTESTABLE, not a failure. NOTE: the
+# published manifest's validity window ends 2027-02-26T19:32:37Z, so
+# a run after that date fails live/validity-window — the recorded
+# manifest has expired, not the pack; the committed results are the
+# historical evidence as of the run date.
+
+on:
+  push:
+    paths:
+      - "pq-extension/**"
+      - ".github/workflows/pq-verify.yml"
+  pull_request:
+    paths:
+      - "pq-extension/**"
+      - ".github/workflows/pq-verify.yml"
+  workflow_dispatch:
+
+env:
+  PQ_SOURCE_DIR: ${{ github.workspace }}/../postfiatl1v2
+  PIN: 3e0eeaffd1edcbb87d14749c0d1d11904a9c031c
+
+jobs:
+  harness:
+    # Pinned to 24.04, not ubuntu-latest: as of 2 Dec 2026 the
+    # ubuntu-latest image is 26.04, for which setup-python has no
+    # CPython 3.12.3 build ("Version 3.12.3 was not found ... for
+    # Ubuntu 26.04", run #14). Ubuntu 24.04 ships CPython 3.12.3 as
+    # its system Python, so the exact pinned version resolves there.
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the pack (fresh clone)
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # Pinned exactly: the committed results were produced under
+          # CPython 3.12.3. The harness is stdlib-only apart from the
+          # optional dilithium-py live probes, but the runner is
+          # pinned so the recorded environment does not drift.
+          python-version: "3.12.3"
+
+      - name: Clone the pinned source (outside the pack)
+        run: |
+          git clone --filter=blob:none https://github.com/postfiatorg/postfiatl1v2.git "$PQ_SOURCE_DIR"
+          git -C "$PQ_SOURCE_DIR" checkout "$PIN"
+          git -C "$PQ_SOURCE_DIR" rev-parse HEAD
+
+      - name: Install dependencies (live probes)
+        run: python -m pip install "dilithium-py==1.5.1"
+
+      - name: Record ls-remote HEAD (read by the harness)
+        run: |
+          mkdir -p pq-extension/outputs-ci/raw
+          git ls-remote https://github.com/postfiatorg/postfiatl1v2.git HEAD > pq-extension/outputs-ci/raw/pinned-head-ls-remote.txt
+          cat pq-extension/outputs-ci/raw/pinned-head-ls-remote.txt
+
+      - name: Run the extension harness (fresh environment)
+        shell: bash
+        run: |
+          set -o pipefail
+          python pq-extension/harness/run_audit.py --require-live --source-dir "$PQ_SOURCE_DIR" --out-dir pq-extension/outputs-ci 2>&1 | tee pq-extension/outputs-ci/run.log
+
+      - name: Record the run log digest
+        if: always()
+        shell: bash
+        run: |
+          if [ -f pq-extension/outputs-ci/digests.sha256 ]; then
+            sed -i '/^# run.log/d' pq-extension/outputs-ci/digests.sha256
+            (cd pq-extension/outputs-ci && sha256sum run.log >> digests.sha256)
+          fi
+
+      - name: Upload unedited outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pq-harness-outputs
+          path: pq-extension/outputs-ci/
+          if-no-files-found: error
